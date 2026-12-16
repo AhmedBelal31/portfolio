@@ -70,9 +70,9 @@ export const UI_COPY = {
     exploreWork: 'استعرض أبرز الأعمال',
     downloadCv: 'تحميل السيرة الذاتية',
     workLabel: 'أبرز الأعمال',
-    workTitle: 'تطبيقات وأنظمة في الإنتاج',
+    workTitle: 'تطبيقات ومشاريع على المتاجر',
     workSubtitle:
-      'مرتبة حسب التأثير الفعلي—بدايةً من تطبيقات تخدم +100 ألف مستخدم وصولاً لأنظمة .NET الخلفية والـ ERP.',
+      'مرتبة حسب التأثير الفعلي—بدايةً من تطبيقات تخطت +100 ألف تحميل على المتاجر وصولاً لمشاريع باك إند .NET والـ ERP.',
     filters: {
       all: 'كل المشاريع',
       mobile: 'موبايل (Flutter)',
@@ -95,7 +95,7 @@ export const UI_COPY = {
         desc: 'إدارة حالة بـ Cubit/Bloc، كاش أوفلاين بـ Hive، وواجهة سلسة 60fps.',
       },
       {
-        title: '02. خادم ASP.NET Core',
+        title: '02. باك إند ASP.NET Core',
         desc: 'Clean Architecture، توثيق JWT، تحديثات لحظية SignalR، ومبادئ SOLID.',
       },
       {
@@ -110,7 +110,7 @@ export const UI_COPY = {
     skillsLabel: 'المهارات التقنية',
     skillsTitle: 'أدوات العمل والإنتاج',
     skillsSubtitle:
-      'مجموعة أدوات عملية ومختبرة في الإنتاج تجمع بين تطوير تطبيقات Flutter وخدمات ASP.NET Core الخلفية.',
+      'مجموعة أدوات عملية ومختبرة في الإنتاج تجمع بين تطوير تطبيقات Flutter وباك إند ASP.NET Core.',
     contactLabel: '05 / تواصل معي',
     contactTitle1: 'خلينا نبني منتج',
     contactTitleAccent: 'يستحق الإطلاق.',
@@ -124,16 +124,16 @@ export function getHeroCopy(lang: Language) {
   if (lang === 'en') return portfolio.hero;
   return {
     ...portfolio.hero,
-    eyebrow: 'تطوير تطبيقات FLUTTER  ·  باك إند ASP.NET CORE',
-    headlineLine1: 'أبني تطبيقات موبايل',
-    headlineItalic: 'وأنظمة .NET خلفية',
+    eyebrow: 'موبايل FLUTTER  ·  باك إند ASP.NET CORE',
+    headlineLine1: 'ببني تطبيقات موبايل',
+    headlineItalic: 'وباك إند .NET',
     headlineLine2: 'جاهزة للتوسع.',
     intro:
-      'مهندس برمجيات Flutter و .NET بخبرة +3 سنوات في بناء وإطلاق تطبيقات iOS و Android تخدم أكثر من 100 ألف مستخدم، وواجهات برمجية عالية الكفاءة بـ ASP.NET Core و SignalR.',
+      'مطور Flutter وباك إند .NET بخبرة +3 سنوات في بناء وإطلاق تطبيقات iOS و Android تخطت +100 ألف تحميل على المتاجر، وـ APIs قوية بـ ASP.NET Core و SignalR.',
     metrics: [
-      { value: '+100K', label: 'مستخدم في مجتمع MyCIC الأكاديمي' },
-      { value: '+3 سنوات', label: 'خبرة في الموبايل والباك إند' },
-      { value: '+9', label: 'تطبيقات وأنظمة .NET تم إطلاقها' },
+      { value: '+100K', label: 'تحميل على Google Play و App Store' },
+      { value: '+3 سنوات', label: 'خبرة في Flutter وباك إند .NET' },
+      { value: '+9', label: 'تطبيقات ومشاريع باك إند منشورة' },
     ],
   };
 }
@@ -143,8 +143,8 @@ export function getAboutCopy(lang: Language) {
   return {
     about: {
       ...portfolio.about,
-      lead: 'أنا أحمد بلال، خريج علوم حاسب (جامعة المنوفية) أجمع بين هندسة تطبيقات الموبايل بـ Flutter وبناء الأنظمة الخلفية القوية بـ C# و .NET.',
-      body: 'متخصص في بناء المنتجات من الصفر حتى الإطلاق على المتاجر، وكذلك إعادة هيكلة التطبيقات القديمة غير المستقرة وتحويلها لأنظمة خالية من الأعطال. خبرتي تشمل Clean Architecture و Bloc/Cubit و Riverpod وبوابات الدفع (فوري، Tap، بنك مصر، Stripe) وخطوط CI/CD.',
+      lead: 'أنا أحمد بلال، خريج علوم حاسب (جامعة المنوفية) بجمع بين تطوير تطبيقات الموبايل بـ Flutter وبناء الباك إند بـ C# و .NET.',
+      body: 'متخصص في بناء التطبيقات من الصفر حتى الرفع على المتاجر، وإعادة هيكلة التطبيقات القديمة غير المستقرة وتحويلها لتطبيقات بدون أعطال. خبرتي تشمل Clean Architecture و Bloc/Cubit و Riverpod وبوابات الدفع (فوري، Tap، بنك مصر، Stripe) وـ CI/CD.',
     },
     process: [
       {

@@ -35,12 +35,12 @@ export const portfolio = {
     headlineItalic: 'apps & .NET APIs',
     headlineLine2: 'for real-world load.',
     intro:
-      'Flutter Mobile & .NET Backend Developer with 3+ years shipping production iOS & Android apps (100K+ academic community) and concurrent ASP.NET Core, EF Core & SignalR backends.',
+      'Flutter Mobile & .NET Backend Developer with 3+ years shipping production iOS & Android apps with 100K+ store downloads and concurrent ASP.NET Core, EF Core & SignalR APIs.',
     cvUrl: 'Ahmed_Belal_(Flutter_Developer).pdf',
     metrics: [
-      { value: '100K+', label: 'Academic Community on MyCIC' },
-      { value: '3+ Yrs', label: 'Production Mobile & Backend' },
-      { value: '9+', label: 'Shipped Apps & .NET Systems' },
+      { value: '100K+', label: 'Production Store Downloads' },
+      { value: '3+ Yrs', label: 'Mobile & .NET Experience' },
+      { value: '9+', label: 'Live Apps & Backend Systems' },
     ],
   },
   about: {
@@ -170,9 +170,9 @@ export const portfolio = {
         'Inherited an unstable legacy app with frequent daily crashes. Refactored the architecture, integrated Firebase Analytics & Crashlytics, owned end-to-end Android & iOS FCM push notifications, and expanded the platform with full Instructor and Applicant roles.',
       role: 'Lead Flutter Developer',
       metrics: [
-        { value: '100K+', label: 'Academic Community' },
-        { value: '50K+', label: 'Play Downloads' },
+        { value: '100K+', label: 'Store Downloads' },
         { value: '0 Issues', label: 'Months of Stability' },
+        { value: '3 Roles', label: 'Student · Instructor · Applicant' },
       ],
       tech: [
         'Flutter',

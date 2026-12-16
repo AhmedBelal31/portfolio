@@ -352,8 +352,8 @@ img {
   display: inline-block;
   overflow: hidden;
   vertical-align: bottom;
-  padding-bottom: 0.08em;
-  margin-inline-end: 0.24em;
+  padding-bottom: 0.1em;
+  margin-inline-end: 0.28em;
 }
 
 .word-inner {
