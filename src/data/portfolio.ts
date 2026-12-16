@@ -224,6 +224,8 @@ export const portfolio = {
       iconBg: '#18181C',
       iconText: 'QF',
       github: 'https://github.com/AhmedBelal31',
+      image: 'images/projects/icons/queueflow.svg',
+      banner: 'images/projects/home_banners/queueflow.svg',
     },
     {
       id: 'cadeau',
