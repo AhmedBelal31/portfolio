@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { portfolio } from '../data/portfolio';
+import { UI_COPY } from '../data/i18n';
+import { usePreferences } from '../context/PreferencesContext';
 import type { ProjectCategory, ProjectItem } from '../types/portfolio';
 import { SectionHeader } from '../components/SectionHeader';
 import { ProjectCard } from '../components/ProjectCard';
@@ -8,16 +10,18 @@ import { ProjectModal } from '../components/ProjectModal';
 
 type FilterValue = 'all' | ProjectCategory;
 
-const FILTERS: readonly { value: FilterValue; label: string }[] = [
-  { value: 'all', label: 'All Projects' },
-  { value: 'mobile', label: 'Mobile (Flutter)' },
-  { value: 'backend', label: 'Backend (.NET)' },
-  { value: 'fullstack', label: 'Full-Stack' },
-];
-
 export function ProjectsSection() {
+  const { lang } = usePreferences();
+  const copy = UI_COPY[lang];
   const [activeFilter, setActiveFilter] = useState<FilterValue>('all');
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
+
+  const filters: readonly { value: FilterValue; label: string }[] = [
+    { value: 'all', label: copy.filters.all },
+    { value: 'mobile', label: copy.filters.mobile },
+    { value: 'backend', label: copy.filters.backend },
+    { value: 'fullstack', label: copy.filters.fullstack },
+  ];
 
   const visibleProjects =
     activeFilter === 'all'
@@ -28,14 +32,14 @@ export function ProjectsSection() {
     <section id="work" className="section">
       <div className="container">
         <SectionHeader
-          index="01"
-          label="Selected Work"
-          title="Shipped systems & apps"
-          subtitle="Ordered by real-world impact—starting with 100K+ download flagship apps down to full-stack .NET & ERP systems."
+          index="02"
+          label={copy.workLabel}
+          title={copy.workTitle}
+          subtitle={copy.workSubtitle}
         />
 
         <div className="filter-bar" role="tablist" aria-label="Filter projects by category">
-          {FILTERS.map((filter) => {
+          {filters.map((filter) => {
             const count =
               filter.value === 'all'
                 ? portfolio.projects.length

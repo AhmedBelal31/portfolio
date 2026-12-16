@@ -1,10 +1,14 @@
 import { useState } from 'react';
 import { ArrowUpRight, Check, Code2, Copy, Globe, Mail } from 'lucide-react';
 import { portfolio } from '../data/portfolio';
+import { UI_COPY } from '../data/i18n';
+import { usePreferences } from '../context/PreferencesContext';
 import { assetUrl } from '../utils/assets';
 import { MagneticButton } from '../components/MagneticButton';
 
 export function ContactSection() {
+  const { lang } = usePreferences();
+  const copy = UI_COPY[lang];
   const [copied, setCopied] = useState(false);
   const { social, personal, hero } = portfolio;
 
@@ -23,14 +27,11 @@ export function ContactSection() {
       <div className="container">
         <div className="contact-grid">
           <div>
-            <span className="mono-label">05 / Contact</span>
+            <span className="mono-label">{copy.contactLabel}</span>
             <h2 className="serif-display contact-title">
-              Let&apos;s build something <em>worth shipping.</em>
+              {copy.contactTitle1} <em>{copy.contactTitleAccent}</em>
             </h2>
-            <p className="contact-sub">
-              Open to Flutter, .NET Backend, and Full-Stack Mobile roles as well as select
-              freelance architecture projects.
-            </p>
+            <p className="contact-sub">{copy.contactSub}</p>
           </div>
 
           <div className="contact-actions">
@@ -61,7 +62,7 @@ export function ContactSection() {
 
         <div className="footer-bottom">
           <span>
-            © {new Date().getFullYear()} {personal.fullName}. All rights reserved.
+            © {new Date().getFullYear()} {personal.fullName}. {copy.rights}
           </span>
           <span className="mono-label" style={{ color: 'var(--emerald)' }}>
             ● {personal.availability}

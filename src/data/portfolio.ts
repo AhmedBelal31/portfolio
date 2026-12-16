@@ -7,10 +7,10 @@ import type {
 } from '../types/portfolio';
 
 export const NAV_LINKS: readonly NavLinkItem[] = [
-  { label: 'Work', href: '#work' },
-  { label: 'Architecture', href: '#about' },
   { label: 'Experience', href: '#experience' },
+  { label: 'Work', href: '#work' },
   { label: 'Stack', href: '#stack' },
+  { label: 'Architecture', href: '#about' },
   { label: 'Contact', href: '#contact' },
 ];
 
@@ -22,7 +22,7 @@ export const portfolio = {
     shortRole: 'Flutter & .NET Engineer',
     location: 'Alexandria, Egypt',
     availability: 'Available for Full-Time & Freelance',
-    photo: 'images/personal_images.jpeg',
+    photo: 'images/ahmed_profile.jpg',
   },
   social: {
     github: 'https://github.com/AhmedBelal31',

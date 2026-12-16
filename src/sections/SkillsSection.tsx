@@ -1,17 +1,22 @@
 import { motion } from 'framer-motion';
 import { portfolio } from '../data/portfolio';
+import { UI_COPY } from '../data/i18n';
+import { usePreferences } from '../context/PreferencesContext';
 import { SectionHeader } from '../components/SectionHeader';
 import { TiltCard } from '../components/TiltCard';
 
 export function SkillsSection() {
+  const { lang } = usePreferences();
+  const copy = UI_COPY[lang];
+
   return (
     <section id="stack" className="section">
       <div className="container">
         <SectionHeader
-          index="04"
-          label="Technical Stack"
-          title="Tools of the craft"
-          subtitle="A focused, production-tested toolkit spanning ASP.NET Core backend services and cross-platform Flutter apps."
+          index="03"
+          label={copy.skillsLabel}
+          title={copy.skillsTitle}
+          subtitle={copy.skillsSubtitle}
         />
 
         <div className="skills-grid">

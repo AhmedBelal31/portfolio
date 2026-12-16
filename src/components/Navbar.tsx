@@ -1,21 +1,25 @@
 import { useState } from 'react';
-import { ArrowUpRight, Menu, X } from 'lucide-react';
-import { NAV_LINKS, portfolio } from '../data/portfolio';
+import { ArrowUpRight, Languages, Menu, Moon, Sun, X } from 'lucide-react';
+import { portfolio } from '../data/portfolio';
+import { UI_COPY } from '../data/i18n';
+import { usePreferences } from '../context/PreferencesContext';
 import { assetUrl } from '../utils/assets';
 
 export function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const { lang, theme, toggleLang, toggleTheme } = usePreferences();
+  const copy = UI_COPY[lang];
 
   return (
     <header className="navbar">
       <div className="container navbar-inner">
         <a href="#top" className="brand-mark" aria-label="Ahmed Belal Home">
           <span className="brand-dot" aria-hidden="true" />
-          <span>{portfolio.personal.name}</span>
+          <span>{lang === 'ar' ? 'أحمد بلال' : portfolio.personal.name}</span>
         </a>
 
         <nav className="nav-links" aria-label="Primary navigation">
-          {NAV_LINKS.map((link) => (
+          {copy.nav.map((link) => (
             <a key={link.href} href={link.href} className="nav-link">
               {link.label}
             </a>
@@ -23,16 +27,35 @@ export function Navbar() {
         </nav>
 
         <div className="nav-actions">
+          <button
+            type="button"
+            className="icon-toggle"
+            onClick={toggleLang}
+            aria-label="Switch language"
+          >
+            <Languages size={15} />
+            <span>{lang === 'en' ? 'عربي' : 'EN'}</span>
+          </button>
+
+          <button
+            type="button"
+            className="icon-toggle"
+            onClick={toggleTheme}
+            aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+          >
+            {theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
+          </button>
+
           <a
             href={assetUrl(portfolio.hero.cvUrl)}
             target="_blank"
             rel="noreferrer"
             className="btn btn-secondary btn-sm"
           >
-            Resume <ArrowUpRight size={15} />
+            {copy.resume} <ArrowUpRight size={15} />
           </a>
           <a href="#contact" className="btn btn-primary btn-sm">
-            Let&apos;s Talk
+            {copy.letsTalk}
           </a>
         </div>
 
@@ -48,7 +71,7 @@ export function Navbar() {
       </div>
 
       <nav className={`mobile-menu ${menuOpen ? 'open' : ''}`} aria-label="Mobile navigation">
-        {NAV_LINKS.map((link) => (
+        {copy.nav.map((link) => (
           <a
             key={link.href}
             href={link.href}
@@ -58,14 +81,23 @@ export function Navbar() {
             {link.label}
           </a>
         ))}
+        <div style={{ display: 'flex', gap: 10, marginTop: 6 }}>
+          <button type="button" className="icon-toggle" onClick={toggleLang}>
+            <Languages size={15} /> {lang === 'en' ? 'عربي' : 'EN'}
+          </button>
+          <button type="button" className="icon-toggle" onClick={toggleTheme}>
+            {theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
+            <span>{theme === 'dark' ? 'Light' : 'Dark'}</span>
+          </button>
+        </div>
         <a
-          href={portfolio.hero.cvUrl}
+          href={assetUrl(portfolio.hero.cvUrl)}
           target="_blank"
           rel="noreferrer"
           className="btn btn-secondary btn-sm"
           onClick={() => setMenuOpen(false)}
         >
-          Resume <ArrowUpRight size={15} />
+          {copy.resume} <ArrowUpRight size={15} />
         </a>
       </nav>
     </header>

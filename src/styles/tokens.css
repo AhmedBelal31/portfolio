@@ -1,9 +1,10 @@
 :root {
-  /* Obsidian Noir & Molten Copper — zero AI blue/purple */
+  /* Dark Theme — Obsidian Noir & Molten Copper */
   --bg-obsidian: #09090b;
   --bg-surface: #111114;
   --bg-elevated: #18181c;
-  --bg-glass: rgba(17, 17, 20, 0.72);
+  --bg-glass: rgba(17, 17, 20, 0.78);
+  --grid-line: rgba(244, 239, 230, 0.028);
 
   --ink-primary: #f4efe6;
   --ink-secondary: #b6afa3;
@@ -19,6 +20,7 @@
   --border-hairline: rgba(244, 239, 230, 0.09);
   --border-strong: rgba(244, 239, 230, 0.2);
   --border-copper: rgba(232, 106, 51, 0.42);
+  --btn-primary-ink: #09090b;
 
   /* Typography */
   --font-serif: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
@@ -33,4 +35,34 @@
   --radius-pill: 999px;
 
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-theme='light'] {
+  /* Light Theme — Warm Alabaster Paper & Burnt Copper */
+  --bg-obsidian: #f7f4ee;
+  --bg-surface: #ffffff;
+  --bg-elevated: #efeae0;
+  --bg-glass: rgba(247, 244, 238, 0.84);
+  --grid-line: rgba(20, 19, 17, 0.04);
+
+  --ink-primary: #141311;
+  --ink-secondary: #4a463f;
+  --ink-muted: #736d63;
+
+  --copper: #c84b20;
+  --copper-bright: #b03d16;
+  --copper-glow: rgba(200, 75, 32, 0.16);
+  --copper-soft: rgba(200, 75, 32, 0.09);
+  --amber: #b45309;
+  --emerald: #15803d;
+
+  --border-hairline: rgba(20, 19, 17, 0.11);
+  --border-strong: rgba(20, 19, 17, 0.22);
+  --border-copper: rgba(200, 75, 32, 0.38);
+  --btn-primary-ink: #ffffff;
+}
+
+[dir='rtl'] {
+  --font-serif: 'Cairo', 'Space Grotesk', sans-serif;
+  --font-sans: 'Cairo', 'Inter', sans-serif;
 }

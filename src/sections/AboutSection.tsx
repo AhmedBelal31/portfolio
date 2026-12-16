@@ -1,19 +1,22 @@
 import { motion } from 'framer-motion';
 import { Database, Server, Smartphone } from 'lucide-react';
-import { portfolio } from '../data/portfolio';
+import { getAboutCopy, UI_COPY } from '../data/i18n';
+import { usePreferences } from '../context/PreferencesContext';
 import { SectionHeader } from '../components/SectionHeader';
 
 export function AboutSection() {
-  const { about, process } = portfolio;
+  const { lang } = usePreferences();
+  const copy = UI_COPY[lang];
+  const { about, process } = getAboutCopy(lang);
 
   return (
     <section id="about" className="section">
       <div className="container">
         <SectionHeader
-          index="02"
-          label="System Architecture"
-          title="Built from the inside out"
-          subtitle="Good software feels effortless on the surface because its architecture is disciplined underneath."
+          index="04"
+          label={copy.archLabel}
+          title={copy.archTitle}
+          subtitle={copy.archSubtitle}
         />
 
         <motion.div
@@ -23,12 +26,12 @@ export function AboutSection() {
           viewport={{ once: true, margin: '-60px' }}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         >
-          <span className="mono-label">LIVE END-TO-END FLOW · FLUTTER ⇄ ASP.NET CORE</span>
+          <span className="mono-label">{copy.liveFlowLabel}</span>
           <div className="arch-flow">
             <div className="arch-node">
               <Smartphone size={20} color="var(--copper)" />
-              <h3>01. Flutter Client</h3>
-              <p>Cubit/Bloc state, Dio interceptors, Hive offline cache &amp; 60fps UI.</p>
+              <h3>{copy.archNodes[0].title}</h3>
+              <p>{copy.archNodes[0].desc}</p>
             </div>
 
             <div className="arch-pipe" aria-hidden="true">
@@ -37,8 +40,8 @@ export function AboutSection() {
 
             <div className="arch-node">
               <Server size={20} color="var(--amber)" />
-              <h3>02. ASP.NET Core API</h3>
-              <p>Clean Architecture layers, JWT Auth, SignalR hubs &amp; SOLID services.</p>
+              <h3>{copy.archNodes[1].title}</h3>
+              <p>{copy.archNodes[1].desc}</p>
             </div>
 
             <div className="arch-pipe" aria-hidden="true">
@@ -47,8 +50,8 @@ export function AboutSection() {
 
             <div className="arch-node">
               <Database size={20} color="var(--emerald)" />
-              <h3>03. SQL Server &amp; EF Core</h3>
-              <p>Indexed relational schemas, Repository/Unit of Work &amp; fast LINQ queries.</p>
+              <h3>{copy.archNodes[2].title}</h3>
+              <p>{copy.archNodes[2].desc}</p>
             </div>
           </div>
         </motion.div>
