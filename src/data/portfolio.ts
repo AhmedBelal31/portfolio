@@ -1,51 +1,447 @@
-export interface ProjectItem {
-  id: string;
-  name: string;
-  type: string;
-  description: string;
-  role: string;
-  tech: readonly string[];
-  features: readonly string[];
-  color: string;
-  iconBg: string;
-  iconText: string;
-  github: string;
-  playStore: string;
-  appStore: string;
-  image: string;
-}
+import type {
+  ExperienceItem,
+  NavLinkItem,
+  ProcessItem,
+  ProjectItem,
+  SkillGroupItem,
+} from '../types/portfolio';
+
+export const NAV_LINKS: readonly NavLinkItem[] = [
+  { label: 'Work', href: '#work' },
+  { label: 'Architecture', href: '#about' },
+  { label: 'Experience', href: '#experience' },
+  { label: 'Stack', href: '#stack' },
+  { label: 'Contact', href: '#contact' },
+];
 
 export const portfolio = {
-  personal: { name: 'Ahmed Belal', fullName: 'Ahmed Belal El-Sawy', role: 'Flutter Developer', location: 'Egypt' },
-  social: { github: 'https://github.com/AhmedBelal31', linkedin: 'https://www.linkedin.com/in/ahmedbelal31', email: 'ahmedbelal1.exe@gmail.com' },
-  hero: { headline: 'Building high-quality, scalable mobile applications with Flutter.', intro: 'I build production-ready mobile experiences with Flutter, Dart, APIs, Firebase, and modern application architecture.', cvUrl: '/Ahmed_Belal_(Flutter_Developer).pdf' },
-  about: "I'm Ahmed Belal, a Mid-Level Flutter Developer focused on designing, developing, and deploying high-performance mobile applications with clean architecture, reliable state management (Bloc/Riverpod), API integrations, and intuitive, responsive interfaces.",
-  focus: ['Flutter', 'Dart', 'Bloc/Riverpod', 'Clean Architecture', 'REST APIs', 'Firebase', 'CI/CD', 'Payment Integration'],
-  skills: {
-    primary: ['Dart', 'Flutter', 'Bloc', 'Riverpod', 'GetX', 'RESTful APIs', 'Firebase', 'SQFlite', 'Hive', 'Git', 'CI/CD', 'Deployment', 'Payment Integration', 'Localization', 'Agile Methodologies'],
-    engineering: ['Clean Architecture', 'MVVM', 'Caching', 'Local Storage', 'Performance Optimization', 'Push Notifications', 'Real-time Sync (SignalR)', 'Testing']
+  personal: {
+    name: 'Ahmed Belal',
+    fullName: 'Ahmed Belal El-Sawy',
+    role: 'Flutter Mobile Developer | Backend Developer (.NET)',
+    shortRole: 'Flutter & .NET Engineer',
+    location: 'Alexandria, Egypt',
+    availability: 'Available for Full-Time & Freelance',
+    photo: 'images/personal_images.jpeg',
   },
+  social: {
+    github: 'https://github.com/AhmedBelal31',
+    linkedin: 'https://www.linkedin.com/in/ahmedbelal31',
+    email: 'ahmedbelal1.exe@gmail.com',
+  },
+  hero: {
+    eyebrow: 'FLUTTER MOBILE  ·  ASP.NET CORE BACKEND',
+    headlineLine1: 'Building scalable mobile',
+    headlineItalic: 'apps & .NET APIs',
+    headlineLine2: 'for real-world load.',
+    intro:
+      'Flutter Mobile & .NET Backend Developer with 3+ years shipping production iOS & Android apps (100K+ academic community) and concurrent ASP.NET Core, EF Core & SignalR backends.',
+    cvUrl: 'Ahmed_Belal_(Flutter_Developer).pdf',
+    metrics: [
+      { value: '100K+', label: 'Academic Community on MyCIC' },
+      { value: '3+ Yrs', label: 'Production Mobile & Backend' },
+      { value: '9+', label: 'Shipped Apps & .NET Systems' },
+    ],
+  },
+  about: {
+    lead: "I'm Ahmed Belal, a Computer Science graduate (Menoufia University) bridging cross-platform Flutter apps with resilient C# / ASP.NET Core backends.",
+    body: 'I specialize in taking products from zero to store release—and turning around unstable legacy codebases into crash-free systems. My work spans Clean Architecture, Bloc/Cubit, Riverpod, payment gateways (Fawry, Tap, Banque Misr, Stripe), CI/CD (Codemagic, Fastlane, GitHub Actions), and concurrent .NET APIs.',
+    pillars: [
+      {
+        title: 'Mobile Craft',
+        text: 'Production iOS & Android apps with Clean Architecture, Bloc/Cubit, Riverpod, and automated CI/CD releases.',
+      },
+      {
+        title: 'Backend Engineering (.NET)',
+        text: 'ASP.NET Core Web APIs, EF Core, SQL Server, SignalR, JWT Auth, FluentValidation & optimistic concurrency.',
+      },
+      {
+        title: 'End-to-End Ownership',
+        text: 'From database indexing and API versioning to App Store Connect, TestFlight & Google Play releases.',
+      },
+    ],
+  },
+  skillGroups: [
+    {
+      id: 'backend',
+      index: '01',
+      title: 'Backend (.NET)',
+      subtitle: 'Concurrent APIs, real-time hubs & relational data',
+      items: [
+        'C#',
+        'ASP.NET Core Web API',
+        'EF Core',
+        'LINQ',
+        'SQL Server',
+        'SignalR',
+        'JWT Authentication',
+        'FluentValidation',
+        'API Versioning',
+        'OpenAPI / Swagger',
+        'Optimistic Concurrency',
+      ],
+    },
+    {
+      id: 'mobile',
+      index: '02',
+      title: 'Flutter & Mobile',
+      subtitle: 'Cross-platform iOS & Android engineering',
+      items: [
+        'Dart',
+        'Flutter',
+        'Bloc / Cubit',
+        'Riverpod',
+        'GetX',
+        'Dio & REST APIs',
+        'Hive & Sqflite',
+        'Firebase (FCM, Crashlytics, Analytics)',
+        'Supabase',
+        'Fawry · Tap · Banque Misr · Stripe',
+        'Localization (AR / EN)',
+      ],
+    },
+    {
+      id: 'engineering',
+      index: '03',
+      title: 'Architecture & CI/CD',
+      subtitle: 'Testing, profiling & automated store delivery',
+      items: [
+        'Clean Architecture',
+        'MVVM & SOLID',
+        'Unit, Widget & Integration Tests',
+        'Flutter DevTools Profiling',
+        'Codemagic',
+        'GitHub Actions',
+        'Fastlane',
+        'Xcode & TestFlight',
+        'App Store Connect & Play Console',
+      ],
+    },
+  ] as readonly SkillGroupItem[],
   experience: [
-    { title: 'Flutter Developer', company: 'CodenessLab', dates: 'Dec 2024 - Present', description: 'Developed and maintained 5+ production Flutter applications. Collaborated in Agile teams to deploy new features, enhancing user experience and functionality. Implemented advanced Flutter features and integrated complex APIs using Clean Architecture principles.' },
-    { title: 'Freelance Flutter Developer', company: 'Freelance', dates: 'Jan 2024 - Present', description: 'Architected and developed a full-featured e-commerce bookstore application with secure payment gateways. Designed and implemented a comprehensive gym management system, streamlining operations. Managed end-to-end development cycles for client projects, ensuring high-quality deliverables.' },
-    { title: 'Flutter Developer Intern', company: 'Sherkety', dates: 'Sep 2024 - Dec 2024', description: 'Contributed to the Sherkety App, integrating payment systems and ERP solutions for startup clients. Implemented scalable features and ensured code quality in a collaborative development environment.' }
-  ],
+    {
+      title: 'Flutter Developer',
+      company: 'CodenessLab',
+      dates: 'Dec 2024 — Present',
+      location: 'Egypt',
+      description:
+        'Develop and maintain 5+ production Flutter apps across education, fitness, social, and e-commerce domains.',
+      highlights: [
+        'Took ownership of MyCIC (100K+ academic community, 50K+ Play downloads), modernized the codebase, and built Instructor & Applicant workflows.',
+        'Built the EDIN University app from scratch and shipped it to both Google Play and the Apple App Store.',
+        'Managed iOS & Android releases with Xcode, TestFlight, Fastlane, Codemagic, and GitHub Actions CI/CD.',
+      ],
+    },
+    {
+      title: 'Freelance Flutter Developer',
+      company: 'Remote (Parallel to Full-Time)',
+      dates: 'Jan 2024 — Present',
+      location: 'Remote',
+      description:
+        'Deliver mobile products from concept to store deployment for e-commerce and fitness clients.',
+      highlights: [
+        'Built KINGS GYM ERP covering memberships, subscriptions, trainers, inventory, offers, pricing, and admin workflows.',
+        'Owned architecture, REST API integration, authentication, payment gateways, testing, CI/CD, and store releases.',
+      ],
+    },
+    {
+      title: 'Flutter Developer Intern',
+      company: 'Sherkety',
+      dates: 'Sep 2024 — Dec 2024',
+      location: 'Egypt',
+      description:
+        'Built production Flutter features integrating payment systems and ERP solutions for startup clients.',
+      highlights: [
+        'Collaborated on code quality, debugging, and timely Agile delivery.',
+      ],
+    },
+  ] as readonly ExperienceItem[],
   projects: [
-    { id: 'mycic', name: 'MyCIC App', type: 'University / Education', description: 'Official student portal app for CIC University. Features class schedules, academic progress tracker, and student news, built with GetX and GetConnect.', role: 'Lead Flutter Developer', tech: ['GetX', 'GetConnect', 'REST APIs', 'Firebase FCM'], features: ['GetX state management & routing', 'GetConnect API client integrations', 'Firebase FCM notifications', 'Local student authentication'], color: '#00d8ef', iconBg: '#0a1628', iconText: 'CIC', github: '', playStore: 'https://play.google.com/store/apps/details?id=com.cic.mycic&hl=en&pli=1', appStore: 'https://apps.apple.com/eg/app/my-cic/id6471539081', image: '/images/projects/icons/cic.jpg' },
-    { id: 'cicbus', name: 'CIC Bus', type: 'Campus / Transport', description: 'Real-time bus tracking and campus transport management system for CIC University, utilizing GetX controllers and GetConnect API sync.', role: 'Flutter Developer', tech: ['GetX', 'GetConnect', 'REST APIs', 'Location Services', 'Firebase FCM'], features: ['GetX routing and state management', 'GetConnect network client', 'Real-time GPS bus tracking', 'Firebase push alerts for route changes'], color: '#0284c7', iconBg: '#082f49', iconText: 'BUS', github: '', playStore: 'https://play.google.com/store/apps/details?id=com.zcic.cicbus&hl=en', appStore: 'https://apps.apple.com/eg/app/cic-bus/id6753695318', image: '/images/projects/icons/bus.png' },
-    { id: 'edin', name: 'EDIN University', type: 'Student Management', description: 'Built from scratch for EDIN University with course schedules and announcements, using GetX for routing, localization, and offline storage.', role: 'Flutter Developer', tech: ['GetX', 'GetConnect', 'REST APIs', 'Firebase FCM'], features: ['GetX state and navigation', 'GetConnect REST client integrations', 'Firebase push notifications', 'Local caching and offline support'], color: '#10b981', iconBg: '#0d2318', iconText: 'EDN', github: '', playStore: 'https://play.google.com/store/apps/details?id=com.codenesslab.edin', appStore: 'https://apps.apple.com/eg/app/my-edin/id6760292852', image: '/images/projects/icons/edin.png' },
-    { id: 'cadeau', name: 'Cadeau App', type: 'Social / Gifting', description: 'Fullstack community gifting platform. Built on Firebase backend with Bloc state management, and migrated to Supabase Storage for optimized image hosting.', role: 'Flutter Developer', tech: ['Bloc', 'Firebase Auth', 'Supabase Storage', 'Cloud Functions', 'Firebase FCM'], features: ['Bloc state management pattern', 'Firebase Firestore & Cloud Functions', 'Supabase image bucket integration', 'FCM push notifications'], color: '#ffab36', iconBg: '#1e1200', iconText: 'CDU', github: '', playStore: 'https://play.google.com/store/apps/details?id=com.sindoapps.cadeau', appStore: 'https://apps.apple.com/eg/app/cadeau/id1461914644', image: '/images/projects/icons/cadeau.png' },
-    { id: 'weachieve', name: 'We Achieve', type: 'Social Challenge Platform', description: 'Social challenges app designed to build streaks and track goals, using Bloc state management, Dio networking, and Firebase FCM sync.', role: 'Flutter Developer', tech: ['Bloc', 'Dio', 'Firebase FCM', 'WebSockets'], features: ['Bloc reactive state handling', 'Dio HTTP client networking', 'Firebase cloud notifications', 'Streak tracking & leaderboards'], color: '#f97316', iconBg: '#1e0d00', iconText: 'WA', github: '', playStore: 'https://play.google.com/store/apps/details?id=com.codenesslab.achievers', appStore: 'https://apps.apple.com/eg/app/we-achieve-achievers-network/id6759280454', image: '/images/projects/icons/we_achieve.png' },
-    { id: 'fitrix', name: 'Fitrix Fitness', type: 'Fitness Tracking App', description: 'Premium workout session and set tracker. Powered by Cubit state management, Dio networking, Firebase FCM, and a C# .NET backend API.', role: 'Flutter Developer', tech: ['Cubit', 'Dio', '.NET Backend', 'Hive', 'Firebase FCM'], features: ['Cubit state handling', 'Dio REST client connectivity', 'C# .NET backend API integration', 'Hive local database storage'], color: '#3b82f6', iconBg: '#030d1e', iconText: 'FTX', github: '', playStore: 'https://play.google.com/store/apps/details?id=com.fitrix.gym', appStore: '', image: '/images/projects/icons/fitrix.png' },
-    { id: 'yallabuy', name: 'YallaBuy', type: 'E-commerce Marketplace', description: 'Full-scale e-commerce marketplace app built with Bloc and Dio, backed by a Laravel API and utilizing Hive local storage and Firebase Auth.', role: 'Flutter Developer', tech: ['Bloc', 'Dio', 'Laravel Backend', 'Hive', 'Firebase Auth', 'Firebase FCM'], features: ['Bloc architectural pattern', 'Dio API requests client', 'Firebase Auth (Gmail, Apple, Facebook login)', 'Laravel database synchronization'], color: '#ef4444', iconBg: '#1a0000', iconText: 'YB', github: '', playStore: '', appStore: '', image: '/images/projects/icons/yallbuy.png' },
-    { id: 'kingsgym', name: 'KINGS GYM ERP', type: 'Gym Management ERP', description: 'Comprehensive private management ERP custom-tailored for the gym owner, built on Firebase Auth/Firestore and Supabase storage with Bloc.', role: 'Lead Flutter Developer', tech: ['Bloc', 'Firebase Auth', 'Supabase Storage', 'Firestore', 'Firebase FCM'], features: ['Bloc state management system', 'Firebase credentials authentication', 'Supabase file uploads', 'Internal operations reporting dashboard'], color: '#06b6d4', iconBg: '#001418', iconText: 'KG', github: '', playStore: '', appStore: '', image: '/images/projects/icons/kings.png' }
-  ],
+    {
+      id: 'mycic',
+      name: 'MyCIC — Canadian International College',
+      type: 'Flagship · University Platform',
+      category: 'mobile',
+      year: '2025',
+      featured: true,
+      description:
+        'Large-scale university platform serving a 100K+ academic community across two campuses (50K+ Google Play downloads). Stabilized from daily production bugs to months of zero reported issues.',
+      story:
+        'Inherited an unstable legacy app with frequent daily crashes. Refactored the architecture, integrated Firebase Analytics & Crashlytics, owned end-to-end Android & iOS FCM push notifications, and expanded the platform with full Instructor and Applicant roles.',
+      role: 'Lead Flutter Developer',
+      metrics: [
+        { value: '100K+', label: 'Academic Community' },
+        { value: '50K+', label: 'Play Downloads' },
+        { value: '0 Issues', label: 'Months of Stability' },
+      ],
+      tech: [
+        'Flutter',
+        'Bloc / Cubit',
+        'Firebase Analytics',
+        'Crashlytics',
+        'FCM (Android & iOS)',
+        'REST APIs',
+      ],
+      features: [
+        'Turned around a legacy codebase from daily bug reports to months with zero production complaints',
+        'Built complete Instructor and Applicant experiences, workflows, and notifications from scratch',
+        'Integrated Firebase Analytics & Crashlytics for real-time crash diagnostics and monitoring',
+        'Configured end-to-end FCM push notifications across Android and iOS (APNs)',
+      ],
+      accentColor: '#E86A33',
+      iconBg: '#141418',
+      iconText: 'CIC',
+      playStore: 'https://play.google.com/store/apps/details?id=com.cic.mycic&hl=en&pli=1',
+      appStore: 'https://apps.apple.com/eg/app/my-cic/id6471539081',
+      image: 'images/projects/icons/cic.jpg',
+      banner: 'images/projects/home_banners/cic.png',
+    },
+    {
+      id: 'queueflow',
+      name: 'QueueFlow — Queue & Appointment API',
+      type: 'Backend · ASP.NET Core & SignalR',
+      category: 'backend',
+      year: '2026',
+      featured: true,
+      description:
+        'Production-grade ASP.NET Core REST API for clinics, salons, and service centers managing staff, services, working hours, holidays, daily queues, tickets, and appointments.',
+      story:
+        'Engineered to prevent duplicate tickets under concurrent requests using EF Core optimistic concurrency (RowVersion with retry) and unique indexes, plus a background worker for no-show timeouts and real-time SignalR queue updates.',
+      role: 'Backend Developer (.NET)',
+      metrics: [
+        { value: 'ASP.NET Core', label: 'Versioned API v1' },
+        { value: 'SignalR', label: 'Live Queues' },
+        { value: 'RowVersion', label: 'Concurrency Safe' },
+      ],
+      tech: ['ASP.NET Core', 'EF Core', 'SQL Server', 'JWT', 'SignalR', 'FluentValidation', 'OpenAPI'],
+      features: [
+        'JWT auth with role & resource-ownership authorization (Customer, Provider, Employee)',
+        'Prevented duplicate tickets under concurrency via RowVersion retry & unique SQL indexes',
+        'Background worker automatically expires unserved tickets and enforces no-show timeouts',
+        'Real-time queue updates with SignalR, appointment booking, and provider statistics dashboard',
+      ],
+      accentColor: '#E86A33',
+      iconBg: '#18181C',
+      iconText: 'QF',
+      github: 'https://github.com/AhmedBelal31',
+    },
+    {
+      id: 'cadeau',
+      name: 'Cadeau — Social Gifting App',
+      type: 'Social Gifting · Legacy Modernization',
+      category: 'mobile',
+      year: '2024',
+      featured: true,
+      description:
+        'Modernized and restored a legacy production app built before Dart null safety, serving 10K+ Google Play downloads and 103 reviews across iOS & Android.',
+      story:
+        'Migrated an outdated pre-null-safety codebase to modern Flutter, replaced deprecated packages, migrated media to Supabase Storage, and restored clean App Store & Play Store distribution.',
+      role: 'Flutter Developer',
+      metrics: [
+        { value: '10K+', label: 'Play Downloads' },
+        { value: '103', label: 'Store Reviews' },
+      ],
+      tech: ['Flutter', 'Bloc', 'Firebase Auth', 'Supabase Storage', 'Cloud Functions', 'FCM'],
+      features: [
+        'Migrated legacy pre-null-safety codebase and resolved all store compatibility blockers',
+        'Migrated media pipeline to Supabase Storage for faster, cost-effective image hosting',
+        'Managed authentication, real-time Firestore feeds, FCM alerts, and store releases',
+      ],
+      accentColor: '#E5A93C',
+      iconBg: '#231610',
+      iconText: 'CDU',
+      playStore: 'https://play.google.com/store/apps/details?id=com.sindoapps.cadeau',
+      appStore: 'https://apps.apple.com/eg/app/cadeau/id1461914644',
+      image: 'images/projects/icons/cadeau.png',
+      banner: 'images/projects/home_banners/cadeau.png',
+    },
+    {
+      id: 'fitrix',
+      name: 'Fitrix — Fitness Tracking Platform',
+      type: 'Full-Stack · Flutter + ASP.NET Core',
+      category: 'fullstack',
+      year: '2025',
+      featured: true,
+      description:
+        'Fitness platform for members and trainers powered by Flutter, ASP.NET Core, SignalR, Cubit, and MVVM—supporting real-time trainer chat and workout tracking.',
+      story:
+        'Trainers add members, assign custom workouts, chat in real time via SignalR, and monitor weight & muscle progress—while members track sets, reps, and history seamlessly offline with Hive.',
+      role: 'Flutter & .NET Integration',
+      metrics: [
+        { value: 'ASP.NET + SignalR', label: 'Live Chat & API' },
+        { value: 'Offline-First', label: 'Hive Sync' },
+      ],
+      tech: ['Flutter', 'ASP.NET Core', 'SignalR', 'Cubit', 'MVVM', 'Hive', 'FCM'],
+      features: [
+        'Real-time trainer-to-member chat and progress monitoring via SignalR',
+        'Custom workout tracking for sets, repetitions, workout history, and muscle metrics',
+        'Social login, FCM reminders, and Hive offline-first local storage',
+      ],
+      accentColor: '#22C55E',
+      iconBg: '#14261E',
+      iconText: 'FTX',
+      playStore: 'https://play.google.com/store/apps/details?id=com.fitrix.gym',
+      image: 'images/projects/icons/fitrix.png',
+    },
+    {
+      id: 'edin',
+      name: 'EDIN University Mobile App',
+      type: 'Education · Built From Scratch',
+      category: 'mobile',
+      year: '2025',
+      description:
+        'Built from scratch for EDIN University with course management, announcements, authentication, bilingual localization, and offline caching.',
+      story:
+        'Owned the entire mobile architecture from initial commit to production deployment on both Google Play and the Apple App Store.',
+      role: 'Flutter Developer',
+      metrics: [
+        { value: '0 → Store', label: 'Built From Scratch' },
+        { value: 'iOS & Android', label: 'Published' },
+      ],
+      tech: ['Flutter', 'REST APIs', 'Firebase FCM', 'Offline Cache', 'Localization'],
+      features: [
+        'Complete architecture, course management, and campus announcements built from scratch',
+        'Bilingual Arabic/English localization and offline-first schedule caching',
+        'Full authentication, backend API integration, and store deployment',
+      ],
+      accentColor: '#22C55E',
+      iconBg: '#122119',
+      iconText: 'EDN',
+      playStore: 'https://play.google.com/store/apps/details?id=com.codenesslab.edin',
+      appStore: 'https://apps.apple.com/eg/app/my-edin/id6760292852',
+      image: 'images/projects/icons/edin.png',
+    },
+    {
+      id: 'weachieve',
+      name: 'We Achieve — Social Challenge Platform',
+      type: 'Social & Gamification',
+      category: 'mobile',
+      year: '2025',
+      description:
+        'Social challenges platform featuring Quran & cash challenges, progress streaks, points, gamification, social profiles, community timeline, and leaderboards.',
+      story:
+        'Engineered live leaderboard updates and streak synchronization over WebSockets with predictable Bloc state transitions and FCM engagement reminders.',
+      role: 'Flutter Developer',
+      metrics: [
+        { value: 'Gamified', label: 'Streaks & Points' },
+        { value: 'iOS & Android', label: 'Published' },
+      ],
+      tech: ['Flutter', 'Bloc', 'Dio', 'WebSockets', 'Firebase FCM'],
+      features: [
+        'Quran and cash challenges with streaks, points, and live leaderboards',
+        'Social user profiles, community timeline, and real-time notifications',
+        'Clean Bloc state management with resilient Dio networking',
+      ],
+      accentColor: '#E86A33',
+      iconBg: '#21180E',
+      iconText: 'WA',
+      playStore: 'https://play.google.com/store/apps/details?id=com.codenesslab.achievers',
+      appStore: 'https://apps.apple.com/eg/app/we-achieve-achievers-network/id6759280454',
+      image: 'images/projects/icons/we_achieve.png',
+      banner: 'images/projects/home_banners/achievers.png',
+    },
+    {
+      id: 'cicbus',
+      name: 'CIC Bus — Campus Transport',
+      type: 'Live GPS Tracking',
+      category: 'mobile',
+      year: '2025',
+      description:
+        'Real-time GPS bus tracking and campus transport management system for CIC University students and coordinators.',
+      story:
+        'Built low-latency live GPS bus location streaming and route-change push alerts so students can track campus shuttles in real time.',
+      role: 'Flutter Developer',
+      metrics: [
+        { value: 'Live GPS', label: 'Route Tracking' },
+        { value: 'iOS & Android', label: 'Published' },
+      ],
+      tech: ['Flutter', 'GetX', 'Location Services', 'REST APIs', 'Firebase FCM'],
+      features: [
+        'Live GPS bus tracking and route ETA updates',
+        'Resilient network layer with automatic retry handling',
+        'Instant push alerts for route and schedule changes',
+      ],
+      accentColor: '#22C55E',
+      iconBg: '#14261E',
+      iconText: 'BUS',
+      playStore: 'https://play.google.com/store/apps/details?id=com.zcic.cicbus&hl=en',
+      appStore: 'https://apps.apple.com/eg/app/cic-bus/id6753695318',
+      image: 'images/projects/icons/bus.png',
+    },
+    {
+      id: 'kingsgym',
+      name: 'KINGS GYM — Gym Management ERP',
+      type: 'Enterprise ERP',
+      category: 'fullstack',
+      year: '2024',
+      description:
+        'Comprehensive gym ERP covering member registration, subscription packages, customizable pricing, trainer contracts, inventory, discounts, and admin workflows.',
+      story:
+        'Delivered end-to-end as a freelance product—streamlining daily front-desk operations, trainer assignments, and financial reporting.',
+      role: 'Lead Flutter Developer',
+      metrics: [
+        { value: 'Full ERP', label: 'Admin & Inventory' },
+        { value: 'Real-Time', label: 'Firestore Sync' },
+      ],
+      tech: ['Flutter', 'Bloc', 'Firestore', 'Supabase Storage', 'Firebase Auth'],
+      features: [
+        'Member registration, subscriptions, customizable pricing, and offers engine',
+        'Trainer management, contracts, activity assignments, and inventory tracking',
+        'Role-based admin workflows and real-time Firestore synchronization',
+      ],
+      accentColor: '#E5A93C',
+      iconBg: '#141311',
+      iconText: 'KG',
+      github: 'https://github.com/AhmedBelal31',
+      image: 'images/projects/icons/kings.png',
+    },
+    {
+      id: 'yallabuy',
+      name: 'YallaBuy — E-commerce App',
+      type: 'E-commerce Marketplace',
+      category: 'mobile',
+      year: '2024',
+      description:
+        'Full-scale e-commerce application with product catalog, cart, checkout, order processing, social login, and Hive local caching.',
+      story:
+        'Built responsive shopping and checkout flows with multi-provider authentication and fast offline cart persistence.',
+      role: 'Flutter Developer',
+      metrics: [
+        { value: 'Full Checkout', label: 'Orders & Cart' },
+        { value: 'Hive', label: 'Local Cache' },
+      ],
+      tech: ['Flutter', 'Bloc', 'Dio', 'REST APIs', 'Hive', 'Firebase Auth'],
+      features: [
+        'Product catalog, cart management, checkout, and order processing',
+        'Multi-provider social authentication via Firebase Auth',
+        'Clean Bloc architecture with Dio networking and Hive caching',
+      ],
+      accentColor: '#E86A33',
+      iconBg: '#221210',
+      iconText: 'YB',
+      image: 'images/projects/icons/yallbuy.png',
+    },
+  ] as readonly ProjectItem[],
   process: [
-    { title: 'Architecture', text: 'Clear boundaries keep features independent and maintainable.' },
-    { title: 'State Management', text: 'Predictable UI states make complex experiences dependable.' },
-    { title: 'Networking', text: 'Reliable API layers make data flow explicit and resilient.' },
-    { title: 'Caching', text: 'Local storage supports fast, useful offline-aware experiences.' },
-    { title: 'Performance', text: 'Small details in rendering and data handling add up.' },
-    { title: 'Testing & CI/CD', text: 'Repeatable checks help move production work forward safely.' }
-  ]
+    {
+      index: '01',
+      title: 'Clean Boundaries',
+      text: 'Strict separation between Presentation, Domain, and Data keeps both Flutter apps and .NET APIs easy to evolve.',
+    },
+    {
+      index: '02',
+      title: 'Predictable State',
+      text: 'Cubit, Bloc, and Riverpod flows make complex mobile UI states deterministic, testable, and free of hidden side effects.',
+    },
+    {
+      index: '03',
+      title: 'Concurrent APIs',
+      text: 'Typed ASP.NET Core contracts, RowVersion concurrency checks, and SignalR hubs ensure reliable backend data flow.',
+    },
+    {
+      index: '04',
+      title: 'Automated CI/CD',
+      text: 'Codemagic, Fastlane, and GitHub Actions pipelines keep iOS & Android store releases fast and repeatable.',
+    },
+  ] as readonly ProcessItem[],
 } as const;

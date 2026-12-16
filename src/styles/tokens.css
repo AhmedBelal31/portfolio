@@ -1,0 +1,36 @@
+:root {
+  /* Obsidian Noir & Molten Copper — zero AI blue/purple */
+  --bg-obsidian: #09090b;
+  --bg-surface: #111114;
+  --bg-elevated: #18181c;
+  --bg-glass: rgba(17, 17, 20, 0.72);
+
+  --ink-primary: #f4efe6;
+  --ink-secondary: #b6afa3;
+  --ink-muted: #787268;
+
+  --copper: #e86a33;
+  --copper-bright: #ff854f;
+  --copper-glow: rgba(232, 106, 51, 0.22);
+  --copper-soft: rgba(232, 106, 51, 0.12);
+  --amber: #e5a93c;
+  --emerald: #22c55e;
+
+  --border-hairline: rgba(244, 239, 230, 0.09);
+  --border-strong: rgba(244, 239, 230, 0.2);
+  --border-copper: rgba(232, 106, 51, 0.42);
+
+  /* Typography */
+  --font-serif: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Layout & Radii */
+  --container-max: 1240px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+}
