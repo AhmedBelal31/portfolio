@@ -63,16 +63,20 @@ export function ProjectsSection() {
         <motion.div layout className="projects-grid">
           <AnimatePresence mode="popLayout">
             {(() => {
-              let flagshipCount = 0;
+              const totalFlagships = visibleProjects.filter((p) => p.flagship).length;
+              let flagshipIndex = 0;
               return visibleProjects.map((project, index) => {
                 const isFlagship = Boolean(project.flagship);
-                const reverseMedia = isFlagship && flagshipCount % 2 === 1;
-                if (isFlagship) flagshipCount += 1;
+                const isWideFlagship =
+                  isFlagship &&
+                  totalFlagships % 2 === 1 &&
+                  flagshipIndex === totalFlagships - 1;
+                if (isFlagship) flagshipIndex += 1;
                 return (
                   <motion.div
                     key={project.id}
                     layout
-                    className={isFlagship ? 'project-flagship-wrap' : undefined}
+                    className={isWideFlagship ? 'project-flagship-wrap' : undefined}
                     initial={{ opacity: 0, y: 24 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0, scale: 0.96 }}
@@ -87,7 +91,7 @@ export function ProjectsSection() {
                       project={project}
                       index={index}
                       isFlagship={isFlagship}
-                      reverseMedia={reverseMedia}
+                      isWideFlagship={isWideFlagship}
                       onSelect={setSelectedProject}
                     />
                   </motion.div>
