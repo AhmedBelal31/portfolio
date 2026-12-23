@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { ArrowUpRight, Code2, X } from 'lucide-react';
 import type { ProjectItem } from '../types/portfolio';
 import { assetUrl } from '../utils/assets';
+import { ProjectGallery } from './ProjectGallery';
 
 interface ProjectModalProps {
   project: ProjectItem | null;
@@ -75,6 +76,10 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
         )}
 
         <p className="project-desc">{project.description}</p>
+
+        {project.screenshots && project.screenshots.length > 0 && (
+          <ProjectGallery screenshots={project.screenshots} projectName={project.name} />
+        )}
 
         {project.story && (
           <>

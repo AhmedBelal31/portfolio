@@ -140,7 +140,7 @@ export const portfolio = {
       description:
         'Deliver mobile products from concept to store deployment for e-commerce and fitness clients.',
       highlights: [
-        'Built KINGS GYM ERP covering memberships, subscriptions, trainers, inventory, offers, pricing, and admin workflows.',
+        'Built KINGS GYM — a 39-module, dual-role Gym ERP & Trainer WFM platform covering Owner & Trainer workspaces, RBAC, QR attendance, automated payroll, POS/inventory, and financial analytics.',
         'Owned architecture, REST API integration, authentication, payment gateways, testing, CI/CD, and store releases.',
       ],
     },
@@ -372,30 +372,80 @@ export const portfolio = {
     },
     {
       id: 'kingsgym',
-      name: 'KINGS GYM — Gym Management ERP',
-      type: 'Enterprise ERP',
+      name: 'KINGS GYM — Gym ERP & Trainer WFM',
+      type: 'Production ERP · Dual-Role System',
       category: 'fullstack',
-      year: '2024',
+      year: '2024 — 2026',
+      featured: true,
       description:
-        'Comprehensive gym ERP covering member registration, subscription packages, customizable pricing, trainer contracts, inventory, discounts, and admin workflows.',
+        'Full-scale production Gym ERP & Trainer Workforce Management platform powering both Gym Owners and Trainers—combining QR attendance, POS/inventory, financial analytics, automated payroll, and a redesigned dark-gold UI.',
       story:
-        'Delivered end-to-end as a freelance product—streamlining daily front-desk operations, trainer assignments, and financial reporting.',
+        'Evolved from an MVP tracker into a 39-module, 94-screen production ERP with 3-layer RBAC (52 permissions + 351-line Firestore Rules), materialized daily aggregates for Firestore cost optimization, Supabase Storage migration, and 41 pure-domain unit tests.',
       role: 'Lead Flutter Developer',
       metrics: [
-        { value: 'Full ERP', label: 'Admin & Inventory' },
-        { value: 'Real-Time', label: 'Firestore Sync' },
+        { value: '39 Modules', label: '94+ Screens ERP' },
+        { value: '2 Roles', label: '52 RBAC Permissions' },
+        { value: '41 Tests', label: 'Pure-Domain Suites' },
       ],
-      tech: ['Flutter', 'Bloc', 'Firestore', 'Supabase Storage', 'Firebase Auth'],
+      tech: [
+        'Flutter',
+        'BLoC / Cubit',
+        'Firebase',
+        'Firestore Rules',
+        'Supabase Storage',
+        'FCM HTTP v1',
+        'QR & PDF',
+      ],
       features: [
-        'Member registration, subscriptions, customizable pricing, and offers engine',
-        'Trainer management, contracts, activity assignments, and inventory tracking',
-        'Role-based admin workflows and real-time Firestore synchronization',
+        'Dual-role Owner & Trainer workspaces with Stealth Trainer Mode and real-time account suspension',
+        'Automated payroll, custom due-day commission cycles, bonuses/advances/penalties, shifts & Arabic PDF payslips',
+        'Digital QR membership cards (6 templates), offscreen PNG/PDF delivery, camera check-in & attendance analytics',
+        'Single-source-of-truth financial analytics, 3-layer RBAC (351-line Firestore Rules) & 41 passing domain unit tests',
       ],
       accentColor: '#E5A93C',
       iconBg: '#141311',
       iconText: 'KG',
-      github: 'https://github.com/AhmedBelal31',
+      github: 'https://github.com/AhmedBelal31/KINGS-GYM',
       image: 'images/projects/icons/kings.png',
+      banner: 'images/projects/home_banners/kings_gym.png',
+      screenshots: [
+        {
+          src: 'images/projects/kings_gym/01_owner_dashboard.png',
+          caption: 'Owner Executive Dashboard',
+        },
+        {
+          src: 'images/projects/kings_gym/02_quick_actions_radar.png',
+          caption: 'Quick Actions & Expiry Radar',
+        },
+        {
+          src: 'images/projects/kings_gym/03_inventory_revenue_trend.png',
+          caption: 'Inventory & Revenue Trend',
+        },
+        {
+          src: 'images/projects/kings_gym/04_finance_analytics.png',
+          caption: 'Financial Analytics & PDF Export',
+        },
+        {
+          src: 'images/projects/kings_gym/05_trainers_wfm.png',
+          caption: 'Trainers WFM Hub',
+        },
+        {
+          src: 'images/projects/kings_gym/06_payroll_center.png',
+          caption: 'Automated Payroll Center',
+        },
+        {
+          src: 'images/projects/kings_gym/07_qr_card_designer.png',
+          caption: 'Digital QR Card Designer',
+        },
+        {
+          src: 'images/projects/kings_gym/08_settings_stealth_mode.png',
+          caption: 'Settings & Stealth Mode',
+        },
+        {
+          src: 'images/projects/kings_gym/09_app_settings.png',
+          caption: 'System Control Center',
+        },
+      ],
     },
     {
       id: 'yallabuy',

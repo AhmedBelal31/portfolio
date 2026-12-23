@@ -1,5 +1,10 @@
 export type ProjectCategory = 'fullstack' | 'mobile' | 'backend';
 
+export interface ProjectScreenshot {
+  readonly src: string;
+  readonly caption: string;
+}
+
 export interface ProjectItem {
   id: string;
   name: string;
@@ -22,6 +27,7 @@ export interface ProjectItem {
   liveUrl?: string;
   image?: string;
   banner?: string;
+  screenshots?: readonly ProjectScreenshot[];
 }
 
 export interface ExperienceItem {
