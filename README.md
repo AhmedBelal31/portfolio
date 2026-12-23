@@ -42,6 +42,7 @@ Additional shipped apps featured in the portfolio grid include **EDIN University
 - **Category Filtering**: Instant filtering across `All Projects`, `Mobile (Flutter)`, `Backend (.NET)`, and `Full-Stack` powered by `framer-motion` layout transitions.
 - **Case-Study Modal & Interactive Lightbox**: `ProjectModal` pairs engineering impact stories, metrics, and stack tags with `ProjectGallery` — a horizontal screenshot strip and accessible fullscreen lightbox (`Escape`, `ArrowLeft`/`ArrowRight`, Prev/Next controls).
 - **Unified Project Action Links**: `ProjectLinks` consistently surfaces `Live App`, `API Docs`, `GitHub`, `Play Store`, and `App Store` links across cards and modals.
+- **Dual-CV Resume Center**: Dedicated `ResumeSection` plus native `<dialog>` `ResumeModal` offering live in-browser PDF preview, instant track switching (`Flutter Mobile` vs `.NET Backend`), direct downloads, and new-tab fallbacks — surfaced from the navbar, hero quick-action chips, resume cards, and footer.
 - **Dual Theme & Bilingual RTL**: `PreferencesContext` persists Dark/Light theme and `EN` / `AR` (`dir="rtl"`) language preferences in `localStorage`.
 - **Editorial Motion & Restraint**: Warm neutral tokens (`tokens.css`), `TiltCard`, `SpotlightCursor`, `ScrollProgress`, and `KineticMarquee` with `prefers-reduced-motion` awareness.
 - **Clean Separation of Concerns**: Strictly organized into `types/`, `data/`, `context/`, `components/`, `sections/`, `utils/`, and `styles/` — zero hardcoded project copy in JSX.
@@ -56,16 +57,17 @@ portfolio/
 │   └── deploy.yml             # Automated build & deploy to GitHub Pages
 ├── public/
 │   ├── Ahmed_Belal_(Flutter_Developer).pdf
+│   ├── Ahmed_Belal_(Backend_.NET_Developer).pdf
 │   └── images/projects/       # Project icons, showcase banners & screenshot galleries
 │       ├── fitrix/            # Fitrix app screenshots
 │       ├── home_banners/      # Flagship banners (cic, kings_gym, queueflow.svg, fitrix)
 │       ├── icons/             # App & API icons
 │       └── kings_gym/         # KINGS GYM ERP screenshots
 ├── src/
-│   ├── components/            # Navbar, ProjectCard, ProjectModal, ProjectGallery, ProjectLinks, TiltCard...
+│   ├── components/            # Navbar, ResumeModal, ProjectCard, ProjectModal, ProjectGallery, ProjectLinks, TiltCard...
 │   ├── context/               # PreferencesContext (theme + EN/AR RTL state)
 │   ├── data/                  # portfolio.ts & i18n.ts (single source of content)
-│   ├── sections/              # Hero, Experience, Projects, Skills, About, Contact
+│   ├── sections/              # Hero, Experience, Projects, Skills, About, Resume, Contact
 │   ├── styles/                # tokens.css & global.css
 │   ├── types/                 # TypeScript interfaces (ProjectItem, ProjectScreenshot...)
 │   ├── utils/                 # Asset URL helper for GitHub Pages base paths

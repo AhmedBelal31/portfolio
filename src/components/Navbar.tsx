@@ -1,14 +1,23 @@
 import { useState } from 'react';
-import { ArrowUpRight, Languages, Menu, Moon, Sun, X } from 'lucide-react';
+import { FileText, Languages, Menu, Moon, Sun, X } from 'lucide-react';
 import { portfolio } from '../data/portfolio';
 import { UI_COPY } from '../data/i18n';
 import { usePreferences } from '../context/PreferencesContext';
-import { assetUrl } from '../utils/assets';
+import type { ResumeTrackId } from '../types/portfolio';
 
-export function Navbar() {
+interface NavbarProps {
+  onOpenResume: (track?: ResumeTrackId) => void;
+}
+
+export function Navbar({ onOpenResume }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
   const { lang, theme, toggleLang, toggleTheme } = usePreferences();
   const copy = UI_COPY[lang];
+
+  const handleOpenResumes = () => {
+    setMenuOpen(false);
+    onOpenResume('flutter');
+  };
 
   return (
     <header className="navbar">
@@ -46,14 +55,15 @@ export function Navbar() {
             {theme === 'dark' ? <Sun size={15} /> : <Moon size={15} />}
           </button>
 
-          <a
-            href={assetUrl(portfolio.hero.cvUrl)}
-            target="_blank"
-            rel="noreferrer"
+          <button
+            type="button"
             className="btn btn-secondary btn-sm"
+            onClick={handleOpenResumes}
           >
-            {copy.resume} <ArrowUpRight size={15} />
-          </a>
+            <FileText size={15} />
+            <span>{copy.resume}</span>
+            <span className="resume-count-badge">2</span>
+          </button>
           <a href="#contact" className="btn btn-primary btn-sm">
             {copy.letsTalk}
           </a>
@@ -90,15 +100,15 @@ export function Navbar() {
             <span>{theme === 'dark' ? 'Light' : 'Dark'}</span>
           </button>
         </div>
-        <a
-          href={assetUrl(portfolio.hero.cvUrl)}
-          target="_blank"
-          rel="noreferrer"
+        <button
+          type="button"
           className="btn btn-secondary btn-sm"
-          onClick={() => setMenuOpen(false)}
+          onClick={handleOpenResumes}
         >
-          {copy.resume} <ArrowUpRight size={15} />
-        </a>
+          <FileText size={15} />
+          <span>{copy.resume}</span>
+          <span className="resume-count-badge">2</span>
+        </button>
       </nav>
     </header>
   );

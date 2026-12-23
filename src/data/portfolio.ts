@@ -3,6 +3,7 @@ import type {
   NavLinkItem,
   ProcessItem,
   ProjectItem,
+  ResumeItem,
   SkillGroupItem,
 } from '../types/portfolio';
 
@@ -43,6 +44,46 @@ export const portfolio = {
       { value: '9+', label: 'Live Apps & Backend Systems' },
     ],
   },
+  resumes: [
+    {
+      id: 'flutter',
+      badge: 'Primary Track · Mobile',
+      title: 'Flutter Mobile Developer',
+      shortTitle: 'Flutter Mobile CV',
+      subtitle: 'iOS & Android · 3+ Yrs Production · with .NET Backend',
+      summary:
+        'Comprehensive 2-page ATS-friendly CV highlighting 100K+ community apps (MyCIC, Fitrix, Cadeau, EDIN), KINGS GYM 39-module ERP, CI/CD automation, and ASP.NET Core / Metigator backend skills.',
+      highlights: [
+        '2 Pages · ATS-Ready',
+        '100K+ Users & 9+ Apps',
+        'Clean Arch · BLoC · CI/CD',
+        'ASP.NET Core Diploma',
+      ],
+      pagesLabel: '2 Pages · PDF',
+      fileUrl: 'Ahmed_Belal_(Flutter_Developer).pdf',
+      downloadName: 'Ahmed_Belal_Flutter_Developer_CV.pdf',
+      accent: 'copper',
+    },
+    {
+      id: 'backend',
+      badge: 'Specialized Track · Backend',
+      title: 'Junior Backend Developer (.NET)',
+      shortTitle: '.NET Backend CV',
+      subtitle: 'ASP.NET Core · EF Core · SQL Server · 3+ Yrs Engineering',
+      summary:
+        'Focused 1-page ATS-friendly CV tailored for .NET Backend roles—featuring QueueFlow (.NET 11 vertical-slice API, RowVersion concurrency, Scalar OpenAPI), Metigator ASP.NET Core Diploma, and 3+ years of production API collaboration.',
+      highlights: [
+        '1 Page · ATS-Ready',
+        '.NET 11 & SQL Server',
+        'EF Core · JWT · SignalR',
+        'Metigator API Diploma',
+      ],
+      pagesLabel: '1 Page · PDF',
+      fileUrl: 'Ahmed_Belal_(Backend_.NET_Developer).pdf',
+      downloadName: 'Ahmed_Belal_Backend_DotNet_Developer_CV.pdf',
+      accent: 'emerald',
+    },
+  ] as readonly ResumeItem[],
   about: {
     lead: "I'm Ahmed Belal, a Computer Science graduate (Menoufia University) bridging cross-platform Flutter apps with resilient C# / ASP.NET Core backends.",
     body: 'I specialize in taking products from zero to store release—and turning around unstable legacy codebases into crash-free systems. My work spans Clean Architecture, Bloc/Cubit, Riverpod, payment gateways (Fawry, Tap, Banque Misr, Stripe), CI/CD (Codemagic, Fastlane, GitHub Actions), and concurrent .NET APIs.',

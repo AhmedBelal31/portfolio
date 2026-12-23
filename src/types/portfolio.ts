@@ -60,3 +60,19 @@ export interface NavLinkItem {
   label: string;
   href: string;
 }
+
+export type ResumeTrackId = 'flutter' | 'backend';
+
+export interface ResumeItem {
+  readonly id: ResumeTrackId;
+  readonly badge: string;
+  readonly title: string;
+  readonly shortTitle: string;
+  readonly subtitle: string;
+  readonly summary: string;
+  readonly highlights: readonly string[];
+  readonly pagesLabel: string;
+  readonly fileUrl: string;
+  readonly downloadName: string;
+  readonly accent: 'copper' | 'emerald';
+}

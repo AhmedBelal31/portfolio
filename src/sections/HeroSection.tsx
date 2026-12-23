@@ -1,9 +1,19 @@
 import { useRef } from 'react';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { ArrowDownRight, ArrowUpRight, MapPin, Terminal } from 'lucide-react';
+import {
+  ArrowDownRight,
+  Download,
+  Eye,
+  FileText,
+  MapPin,
+  Server,
+  Smartphone,
+  Terminal,
+} from 'lucide-react';
 import { portfolio } from '../data/portfolio';
-import { getHeroCopy, UI_COPY } from '../data/i18n';
+import { getHeroCopy, getResumesCopy, UI_COPY } from '../data/i18n';
 import { usePreferences } from '../context/PreferencesContext';
+import type { ResumeTrackId } from '../types/portfolio';
 import { assetUrl } from '../utils/assets';
 import { MagneticButton } from '../components/MagneticButton';
 import { TiltCard } from '../components/TiltCard';
@@ -56,10 +66,15 @@ function AnimatedWords({
   );
 }
 
-export function HeroSection() {
+interface HeroSectionProps {
+  onOpenResume: (track?: ResumeTrackId) => void;
+}
+
+export function HeroSection({ onOpenResume }: HeroSectionProps) {
   const { lang } = usePreferences();
   const hero = getHeroCopy(lang);
   const copy = UI_COPY[lang];
+  const resumes = getResumesCopy(lang);
   const { personal } = portfolio;
 
   const sectionRef = useRef<HTMLElement>(null);
@@ -116,13 +131,46 @@ export function HeroSection() {
                 {copy.exploreWork} <ArrowDownRight size={17} />
               </MagneticButton>
               <MagneticButton
-                href={assetUrl(hero.cvUrl)}
-                target="_blank"
-                rel="noreferrer"
+                onClick={() => onOpenResume('flutter')}
                 className="btn btn-secondary"
               >
-                {copy.downloadCv} <ArrowUpRight size={17} />
+                <FileText size={16} />
+                <span>{copy.downloadCv}</span>
               </MagneticButton>
+            </motion.div>
+
+            <motion.div
+              className="hero-cv-quick"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.8, ease: WORD_EASE }}
+            >
+              <span className="hero-cv-label mono-label">{copy.quickCvLabel}:</span>
+              {resumes.map((cv) => {
+                const Icon = cv.id === 'flutter' ? Smartphone : Server;
+                return (
+                  <div key={cv.id} className={`hero-cv-chip accent-${cv.accent}`}>
+                    <button
+                      type="button"
+                      className="hero-cv-chip-view"
+                      onClick={() => onOpenResume(cv.id)}
+                    >
+                      <Icon size={13} />
+                      <span>{cv.shortTitle}</span>
+                      <Eye size={13} />
+                    </button>
+                    <a
+                      href={assetUrl(cv.fileUrl)}
+                      download={cv.downloadName}
+                      className="hero-cv-chip-dl"
+                      aria-label={`${copy.downloadPdf} — ${cv.shortTitle}`}
+                      title={`${copy.downloadPdf} — ${cv.shortTitle}`}
+                    >
+                      <Download size={13} />
+                    </a>
+                  </div>
+                );
+              })}
             </motion.div>
           </motion.div>
 

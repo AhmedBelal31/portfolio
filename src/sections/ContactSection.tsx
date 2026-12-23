@@ -1,16 +1,30 @@
 import { useState } from 'react';
-import { ArrowUpRight, Check, Code2, Copy, Globe, Mail } from 'lucide-react';
+import {
+  ArrowUpRight,
+  Check,
+  Code2,
+  Copy,
+  Eye,
+  FileText,
+  Globe,
+  Mail,
+} from 'lucide-react';
 import { portfolio } from '../data/portfolio';
-import { UI_COPY } from '../data/i18n';
+import { getResumesCopy, UI_COPY } from '../data/i18n';
 import { usePreferences } from '../context/PreferencesContext';
-import { assetUrl } from '../utils/assets';
+import type { ResumeTrackId } from '../types/portfolio';
 import { MagneticButton } from '../components/MagneticButton';
 
-export function ContactSection() {
+interface ContactSectionProps {
+  onOpenResume: (track: ResumeTrackId) => void;
+}
+
+export function ContactSection({ onOpenResume }: ContactSectionProps) {
   const { lang } = usePreferences();
   const copy = UI_COPY[lang];
+  const resumes = getResumesCopy(lang);
   const [copied, setCopied] = useState(false);
-  const { social, personal, hero } = portfolio;
+  const { social, personal } = portfolio;
 
   const handleCopyEmail = async () => {
     try {
@@ -48,14 +62,18 @@ export function ContactSection() {
               <a href={social.linkedin} target="_blank" rel="noreferrer" className="social-pill">
                 <Globe size={15} /> LinkedIn <ArrowUpRight size={14} />
               </a>
-              <a
-                href={assetUrl(hero.cvUrl)}
-                target="_blank"
-                rel="noreferrer"
-                className="social-pill"
-              >
-                Resume PDF <ArrowUpRight size={14} />
-              </a>
+              {resumes.map((cv) => (
+                <button
+                  key={cv.id}
+                  type="button"
+                  className="social-pill"
+                  onClick={() => onOpenResume(cv.id)}
+                >
+                  <FileText size={15} />
+                  <span>{cv.shortTitle}</span>
+                  <Eye size={14} />
+                </button>
+              ))}
             </div>
           </div>
         </div>

@@ -1,13 +1,27 @@
 import type { Language } from '../context/PreferencesContext';
+import type { ResumeItem } from '../types/portfolio';
 import { NAV_LINKS, portfolio } from './portfolio';
 
 export const UI_COPY = {
   en: {
     nav: NAV_LINKS,
-    resume: 'Resume',
+    resume: 'Resumes',
     letsTalk: "Let's Talk",
     exploreWork: 'Explore Selected Work',
-    downloadCv: 'Download CV',
+    downloadCv: 'View & Download CVs',
+    quickCvLabel: 'Direct CVs',
+    resumeLabel: 'ATS-Ready Resumes',
+    resumeTitle: 'Two tailored tracks',
+    resumeSubtitle:
+      'Pick the CV aligned with your role—preview live in-browser or download the ATS-verified PDF.',
+    previewCv: 'Preview CV',
+    downloadPdf: 'Download PDF',
+    openNewTab: 'Open in New Tab',
+    resumeModalTitle: 'Resume Center',
+    resumeModalBadge: 'ATS-Friendly · Source Sans 3',
+    resumeMobileHint:
+      'Preview not rendering on your device? Use Download PDF or Open in New Tab above.',
+    closeModal: 'Close resume viewer',
     workLabel: 'Selected Work',
     workTitle: 'Shipped systems & apps',
     workSubtitle:
@@ -50,7 +64,7 @@ export const UI_COPY = {
     skillsTitle: 'Tools of the craft',
     skillsSubtitle:
       'A focused, production-tested toolkit spanning ASP.NET Core backend services and cross-platform Flutter apps.',
-    contactLabel: '05 / Contact',
+    contactLabel: '06 / Contact',
     contactTitle1: "Let's build something",
     contactTitleAccent: 'worth shipping.',
     contactSub:
@@ -68,7 +82,20 @@ export const UI_COPY = {
     resume: 'السيرة الذاتية',
     letsTalk: 'تواصل معي',
     exploreWork: 'استعرض أبرز الأعمال',
-    downloadCv: 'تحميل السيرة الذاتية',
+    downloadCv: 'عرض وتحميل السيرة الذاتية',
+    quickCvLabel: 'وصول سريع',
+    resumeLabel: 'السيرة الذاتية (ATS-Ready)',
+    resumeTitle: 'نسختان مخصصتان حسب الدور',
+    resumeSubtitle:
+      'اختر السيرة الذاتية المناسبة للوظيفة — اعرضها مباشرة في المتصفح أو حمّل ملف الـ PDF المتوافق مع أنظمة الـ ATS.',
+    previewCv: 'عرض مباشر',
+    downloadPdf: 'تحميل PDF',
+    openNewTab: 'فتح في تبويب جديد',
+    resumeModalTitle: 'مركز السيرة الذاتية',
+    resumeModalBadge: 'متوافق مع ATS · خط Source Sans 3',
+    resumeMobileHint:
+      'لو المعاينة مش ظاهرة على جهازك، استخدم زر تحميل PDF أو فتح في تبويب جديد بالأعلى.',
+    closeModal: 'إغلاق عارض السيرة الذاتية',
     workLabel: 'أبرز الأعمال',
     workTitle: 'تطبيقات ومشاريع على المتاجر',
     workSubtitle:
@@ -111,7 +138,7 @@ export const UI_COPY = {
     skillsTitle: 'أدوات العمل والإنتاج',
     skillsSubtitle:
       'مجموعة أدوات عملية ومختبرة في الإنتاج تجمع بين تطوير تطبيقات Flutter وباك إند ASP.NET Core.',
-    contactLabel: '05 / تواصل معي',
+    contactLabel: '06 / تواصل معي',
     contactTitle1: 'خلينا نبني منتج',
     contactTitleAccent: 'يستحق الإطلاق.',
     contactSub:
@@ -169,4 +196,43 @@ export function getAboutCopy(lang: Language) {
       },
     ],
   };
+}
+
+export function getResumesCopy(lang: Language): readonly ResumeItem[] {
+  if (lang === 'en') return portfolio.resumes;
+  const [flutter, backend] = portfolio.resumes;
+  return [
+    {
+      ...flutter,
+      badge: 'المسار الأساسي · موبايل',
+      title: 'مطور تطبيقات Flutter للموبايل',
+      shortTitle: 'سيرة Flutter الذاتية',
+      subtitle: 'iOS & Android · +3 سنوات خبرة إنتاجية · مع خلفية .NET Backend',
+      summary:
+        'سيرة ذاتية شاملة من صفحتين متوافقة مع ATS، توثّق تطبيقات +100 ألف مستخدم (MyCIC وFitrix وCadeau وEDIN)، ونظام KINGS GYM بـ 39 وحدة، وأتمتة CI/CD، وخبرة ASP.NET Core ودبلومة Metigator.',
+      highlights: [
+        'صفحتان · متوافقة مع ATS',
+        '+100K مستخدم و+9 تطبيقات',
+        'Clean Arch · BLoC · CI/CD',
+        'دبلومة ASP.NET Core',
+      ],
+      pagesLabel: 'صفحتان · PDF',
+    },
+    {
+      ...backend,
+      badge: 'مسار متخصص · باك إند',
+      title: 'مطور باك إند (.NET) — Junior',
+      shortTitle: 'سيرة .NET Backend',
+      subtitle: 'ASP.NET Core · EF Core · SQL Server · +3 سنوات خبرة برمجية',
+      summary:
+        'سيرة ذاتية مركزة من صفحة واحدة متوافقة مع ATS ومخصصة لأدوار الباك إند .NET — تبرز مشروع QueueFlow (.NET 11 وتزامن RowVersion وتوثيق Scalar OpenAPI)، ودبلومة Metigator، و+3 سنوات خبرة تكامل مع الـ APIs.',
+      highlights: [
+        'صفحة واحدة · متوافقة مع ATS',
+        '.NET 11 وSQL Server',
+        'EF Core · JWT · SignalR',
+        'دبلومة Metigator API',
+      ],
+      pagesLabel: 'صفحة واحدة · PDF',
+    },
+  ];
 }
