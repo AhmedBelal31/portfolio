@@ -196,6 +196,99 @@ export const portfolio = {
       appStore: 'https://apps.apple.com/eg/app/my-cic/id6471539081',
       image: 'images/projects/icons/cic.jpg',
       banner: 'images/projects/home_banners/cic.png',
+      bannerStyle: 'portrait',
+    },
+    {
+      id: 'cadeau',
+      name: 'Cadeau — Social Gifting App',
+      type: 'Flagship · Social Gifting Modernization',
+      category: 'mobile',
+      year: '2024',
+      featured: true,
+      flagship: true,
+      description:
+        'Modernized and restored a legacy production app built before Dart null safety, serving 10K+ Google Play downloads and 103 reviews across iOS & Android.',
+      story:
+        'Migrated an outdated pre-null-safety codebase to modern Flutter, replaced deprecated packages, migrated media to Supabase Storage, and restored clean App Store & Play Store distribution.',
+      role: 'Flutter Developer',
+      metrics: [
+        { value: '10K+', label: 'Play Downloads' },
+        { value: '103', label: 'Store Reviews' },
+      ],
+      tech: ['Flutter', 'Bloc', 'Firebase Auth', 'Supabase Storage', 'Cloud Functions', 'FCM'],
+      features: [
+        'Migrated legacy pre-null-safety codebase and resolved all store compatibility blockers',
+        'Migrated media pipeline to Supabase Storage for faster, cost-effective image hosting',
+        'Managed authentication, real-time Firestore feeds, FCM alerts, and store releases',
+      ],
+      accentColor: '#E5A93C',
+      iconBg: '#231610',
+      iconText: 'CDU',
+      playStore: 'https://play.google.com/store/apps/details?id=com.sindoapps.cadeau',
+      appStore: 'https://apps.apple.com/eg/app/cadeau/id1461914644',
+      image: 'images/projects/icons/cadeau.png',
+      banner: 'images/projects/home_banners/cadeau.png',
+      bannerStyle: 'portrait',
+    },
+    {
+      id: 'fitrix',
+      name: 'Fitrix — Fitness & Coaching Platform',
+      type: 'Flagship · Flutter + ASP.NET Core',
+      category: 'fullstack',
+      year: '2025',
+      featured: true,
+      flagship: true,
+      description:
+        'Full-stack fitness & coaching platform uniting Members and Personal Trainers with dual-mode workflows, custom workout builders, body-composition analytics, real-time SignalR trainer chat, and offline-first Hive persistence.',
+      story:
+        'Engineered a seamless Member/Trainer mode switcher backed by ASP.NET Core & SignalR—enabling trainers to manage clients and workout plans while members log sets, reps, and weight/muscle/body-fat charts offline with Hive.',
+      role: 'Flutter & .NET Integration',
+      metrics: [
+        { value: 'Dual Mode', label: 'Member & Trainer' },
+        { value: 'ASP.NET + SignalR', label: 'Live Chat & API' },
+        { value: 'Offline-First', label: 'Hive Local Sync' },
+      ],
+      tech: ['Flutter', 'ASP.NET Core', 'SignalR', 'Cubit', 'MVVM', 'Hive', 'FCM'],
+      features: [
+        'Dual Member & Trainer Mode workspaces with client onboarding, pending requests, and custom workout assignment',
+        'Interactive progress analytics tracking Weight, Body Fat, and Muscle Mass goals across Line, Bar, and Area charts',
+        'Illustrated exercise library with difficulty, equipment, technique guides, and session history tracking',
+        'Real-time trainer-member SignalR messaging, Hive offline-first persistence, bilingual support, and iOS App Store & Google Play release',
+      ],
+      accentColor: '#22C55E',
+      iconBg: '#14261E',
+      iconText: 'FTX',
+      playStore: 'https://play.google.com/store/apps/details?id=com.fitrix.gym',
+      appStore: 'https://apps.apple.com/eg/app/fitrix-gym/id6814730715',
+      image: 'images/projects/icons/fitrix.png',
+      banner: 'images/projects/home_banners/fitrix.png',
+      bannerStyle: 'landscape',
+      screenshots: [
+        {
+          src: 'images/projects/fitrix/01_member_home.png',
+          caption: 'Member Training Home & Muscle Sections',
+        },
+        {
+          src: 'images/projects/fitrix/02_trainer_mode.png',
+          caption: 'Trainer Mode Cockpit',
+        },
+        {
+          src: 'images/projects/fitrix/03_workouts_history.png',
+          caption: 'My Workouts & Session History',
+        },
+        {
+          src: 'images/projects/fitrix/04_exercise_guide.png',
+          caption: 'Exercise Guide & Technique Steps',
+        },
+        {
+          src: 'images/projects/fitrix/05_progress_goals.png',
+          caption: 'Progress & Body Composition Goals',
+        },
+        {
+          src: 'images/projects/fitrix/06_weight_analytics.png',
+          caption: 'Measurement History Charts',
+        },
+      ],
     },
     {
       id: 'kingsgym',
@@ -236,6 +329,7 @@ export const portfolio = {
       github: 'https://github.com/AhmedBelal31/KINGS-GYM',
       image: 'images/projects/icons/kings.png',
       banner: 'images/projects/home_banners/kings_gym.png',
+      bannerStyle: 'landscape',
       screenshots: [
         {
           src: 'images/projects/kings_gym/01_owner_dashboard.png',
@@ -318,94 +412,7 @@ export const portfolio = {
       apiDocsUrl: 'https://queueflow-api.runasp.net/scalar/v1',
       image: 'images/projects/icons/queueflow.svg',
       banner: 'images/projects/home_banners/queueflow.svg',
-    },
-    {
-      id: 'fitrix',
-      name: 'Fitrix — Fitness & Coaching Platform',
-      type: 'Flagship · Flutter + ASP.NET Core',
-      category: 'fullstack',
-      year: '2025',
-      featured: true,
-      flagship: true,
-      description:
-        'Full-stack fitness & coaching platform uniting Members and Personal Trainers with dual-mode workflows, custom workout builders, body-composition analytics, real-time SignalR trainer chat, and offline-first Hive persistence.',
-      story:
-        'Engineered a seamless Member/Trainer mode switcher backed by ASP.NET Core & SignalR—enabling trainers to manage clients and workout plans while members log sets, reps, and weight/muscle/body-fat charts offline with Hive.',
-      role: 'Flutter & .NET Integration',
-      metrics: [
-        { value: 'Dual Mode', label: 'Member & Trainer' },
-        { value: 'ASP.NET + SignalR', label: 'Live Chat & API' },
-        { value: 'Offline-First', label: 'Hive Local Sync' },
-      ],
-      tech: ['Flutter', 'ASP.NET Core', 'SignalR', 'Cubit', 'MVVM', 'Hive', 'FCM'],
-      features: [
-        'Dual Member & Trainer Mode workspaces with client onboarding, pending requests, and custom workout assignment',
-        'Interactive progress analytics tracking Weight, Body Fat, and Muscle Mass goals across Line, Bar, and Area charts',
-        'Illustrated exercise library with difficulty, equipment, technique guides, and session history tracking',
-        'Real-time trainer-member SignalR messaging, Hive offline-first persistence, bilingual support, and Google Play release',
-      ],
-      accentColor: '#22C55E',
-      iconBg: '#14261E',
-      iconText: 'FTX',
-      playStore: 'https://play.google.com/store/apps/details?id=com.fitrix.gym',
-      image: 'images/projects/icons/fitrix.png',
-      banner: 'images/projects/home_banners/fitrix.png',
-      screenshots: [
-        {
-          src: 'images/projects/fitrix/01_member_home.png',
-          caption: 'Member Training Home & Muscle Sections',
-        },
-        {
-          src: 'images/projects/fitrix/02_trainer_mode.png',
-          caption: 'Trainer Mode Cockpit',
-        },
-        {
-          src: 'images/projects/fitrix/03_workouts_history.png',
-          caption: 'My Workouts & Session History',
-        },
-        {
-          src: 'images/projects/fitrix/04_exercise_guide.png',
-          caption: 'Exercise Guide & Technique Steps',
-        },
-        {
-          src: 'images/projects/fitrix/05_progress_goals.png',
-          caption: 'Progress & Body Composition Goals',
-        },
-        {
-          src: 'images/projects/fitrix/06_weight_analytics.png',
-          caption: 'Measurement History Charts',
-        },
-      ],
-    },
-    {
-      id: 'cadeau',
-      name: 'Cadeau — Social Gifting App',
-      type: 'Social Gifting · Legacy Modernization',
-      category: 'mobile',
-      year: '2024',
-      featured: true,
-      description:
-        'Modernized and restored a legacy production app built before Dart null safety, serving 10K+ Google Play downloads and 103 reviews across iOS & Android.',
-      story:
-        'Migrated an outdated pre-null-safety codebase to modern Flutter, replaced deprecated packages, migrated media to Supabase Storage, and restored clean App Store & Play Store distribution.',
-      role: 'Flutter Developer',
-      metrics: [
-        { value: '10K+', label: 'Play Downloads' },
-        { value: '103', label: 'Store Reviews' },
-      ],
-      tech: ['Flutter', 'Bloc', 'Firebase Auth', 'Supabase Storage', 'Cloud Functions', 'FCM'],
-      features: [
-        'Migrated legacy pre-null-safety codebase and resolved all store compatibility blockers',
-        'Migrated media pipeline to Supabase Storage for faster, cost-effective image hosting',
-        'Managed authentication, real-time Firestore feeds, FCM alerts, and store releases',
-      ],
-      accentColor: '#E5A93C',
-      iconBg: '#231610',
-      iconText: 'CDU',
-      playStore: 'https://play.google.com/store/apps/details?id=com.sindoapps.cadeau',
-      appStore: 'https://apps.apple.com/eg/app/cadeau/id1461914644',
-      image: 'images/projects/icons/cadeau.png',
-      banner: 'images/projects/home_banners/cadeau.png',
+      bannerStyle: 'landscape',
     },
     {
       id: 'edin',

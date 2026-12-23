@@ -27,11 +27,12 @@ An editorial, bilingual (`EN` / `AR` RTL) portfolio showcasing production iOS & 
 | Flagship Project | Category | Engineering Highlights | Links |
 | :--- | :--- | :--- | :--- |
 | **MyCIC** — Canadian International College | Mobile (`Flutter`) | 100K+ academic community, 50K+ Play downloads, stabilized from daily bugs to zero issues, 3 roles (Student · Instructor · Applicant) | [Play Store](https://play.google.com/store/apps/details?id=com.cic.mycic&hl=en&pli=1) · [App Store](https://apps.apple.com/eg/app/my-cic/id6471539081) |
+| **Cadeau** — Social Gifting App | Mobile (`Flutter`) | Modernized pre-null-safety legacy app, migrated media to Supabase Storage, 10K+ Play downloads & 103 reviews | [Play Store](https://play.google.com/store/apps/details?id=com.sindoapps.cadeau) · [App Store](https://apps.apple.com/eg/app/cadeau/id1461914644) |
+| **Fitrix** — Fitness & Coaching Platform | Full-Stack (`Flutter` + `ASP.NET Core` + `SignalR`) | Dual Member/Trainer modes, custom workouts, body-composition analytics charts, live SignalR chat, Hive offline-first persistence | [Play Store](https://play.google.com/store/apps/details?id=com.fitrix.gym) · [App Store](https://apps.apple.com/eg/app/fitrix-gym/id6814730715) |
 | **KINGS GYM** — Gym ERP & Trainer WFM | Full-Stack (`Flutter` + `Firebase` + `Supabase`) | 39 feature modules, 94+ screens, dual Owner/Trainer workspaces, 52 RBAC permissions (351-line Firestore Rules), automated payroll & QR cards, 41 unit tests | [GitHub Showcase](https://github.com/AhmedBelal31/KINGS-GYM) |
 | **QueueFlow** — Queue & Appointment API | Backend (`.NET 11` / `ASP.NET Core`) | 10 vertical-slice modules, EF Core `RowVersion` optimistic concurrency, `BackgroundService` worker, JWT + `actorId`, RFC 9110 `ProblemDetails`, Scalar OpenAPI | [GitHub](https://github.com/AhmedBelal31/Queue-Flow) · [Live App](https://queue-flow-eg.vercel.app) · [API Docs](https://queueflow-api.runasp.net/scalar/v1) |
-| **Fitrix** — Fitness & Coaching Platform | Full-Stack (`Flutter` + `ASP.NET Core` + `SignalR`) | Dual Member/Trainer modes, custom workouts, body-composition analytics charts, live SignalR chat, Hive offline-first persistence | [Play Store](https://play.google.com/store/apps/details?id=com.fitrix.gym) |
 
-Additional shipped apps featured in the portfolio grid include **Cadeau**, **EDIN University**, **We Achieve**, **CIC Bus**, and **YallaBuy**.
+Additional shipped apps featured in the portfolio grid include **EDIN University**, **We Achieve**, **CIC Bus**, and **YallaBuy**.
 
 ---
 

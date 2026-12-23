@@ -29,6 +29,7 @@ export interface ProjectItem {
   apiDocsUrl?: string;
   image?: string;
   banner?: string;
+  bannerStyle?: 'portrait' | 'landscape';
   screenshots?: readonly ProjectScreenshot[];
 }
 

@@ -29,7 +29,7 @@ export function ProjectCard({
       <TiltCard maxTilt={3}>
         <article className={`project-card flagship ${reverseMedia ? 'flagship-reverse' : ''}`}>
           {project.banner && (
-            <div className="flagship-media">
+            <div className={`flagship-media ${project.bannerStyle === 'portrait' ? 'portrait' : 'landscape'}`}>
               <img src={assetUrl(project.banner)} alt={`${project.name} showcase`} />
             </div>
           )}

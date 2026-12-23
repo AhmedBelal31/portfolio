@@ -32,7 +32,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
     >
       <div className="modal-panel" onClick={(event) => event.stopPropagation()}>
         {project.banner && (
-          <div className="modal-banner">
+          <div className={`modal-banner ${project.bannerStyle === 'portrait' ? 'portrait' : 'landscape'}`}>
             <img src={assetUrl(project.banner)} alt={`${project.name} banner`} />
           </div>
         )}
