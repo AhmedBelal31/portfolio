@@ -1,12 +1,14 @@
-import { ArrowUpRight, Code2 } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import type { ProjectItem } from '../types/portfolio';
 import { assetUrl } from '../utils/assets';
+import { ProjectLinks } from './ProjectLinks';
 import { TiltCard } from './TiltCard';
 
 interface ProjectCardProps {
   project: ProjectItem;
   index: number;
   isFlagship?: boolean;
+  reverseMedia?: boolean;
   onSelect: (project: ProjectItem) => void;
 }
 
@@ -14,14 +16,18 @@ export function ProjectCard({
   project,
   index,
   isFlagship = false,
+  reverseMedia = false,
   onSelect,
 }: ProjectCardProps) {
   const indexLabel = String(index + 1).padStart(2, '0');
+  const detailsLabel = project.screenshots?.length
+    ? `Architecture & Screens (${project.screenshots.length})`
+    : 'Architecture & Details';
 
   if (isFlagship) {
     return (
       <TiltCard maxTilt={3}>
-        <article className="project-card flagship">
+        <article className={`project-card flagship ${reverseMedia ? 'flagship-reverse' : ''}`}>
           {project.banner && (
             <div className="flagship-media">
               <img src={assetUrl(project.banner)} alt={`${project.name} showcase`} />
@@ -75,30 +81,11 @@ export function ProjectCard({
 
             <div className="project-card-footer">
               <button type="button" className="inline-link" onClick={() => onSelect(project)}>
-                Architecture &amp; Details <ArrowUpRight size={15} />
+                {detailsLabel} <ArrowUpRight size={15} />
               </button>
 
               <div className="project-links">
-                {project.playStore && (
-                  <a
-                    href={project.playStore}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-link"
-                  >
-                    Play Store <ArrowUpRight size={14} />
-                  </a>
-                )}
-                {project.appStore && (
-                  <a
-                    href={project.appStore}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="inline-link"
-                  >
-                    App Store <ArrowUpRight size={14} />
-                  </a>
-                )}
+                <ProjectLinks project={project} variant="inline" />
               </div>
             </div>
           </div>
@@ -165,41 +152,11 @@ export function ProjectCard({
 
         <div className="project-card-footer">
           <button type="button" className="inline-link" onClick={() => onSelect(project)}>
-            Architecture &amp; Details <ArrowUpRight size={15} />
+            {detailsLabel} <ArrowUpRight size={15} />
           </button>
 
           <div className="project-links">
-            {project.github && (
-              <a
-                href={project.github}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-link"
-                aria-label={`${project.name} GitHub`}
-              >
-                <Code2 size={15} /> Code
-              </a>
-            )}
-            {project.playStore && (
-              <a
-                href={project.playStore}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-link"
-              >
-                Play Store <ArrowUpRight size={14} />
-              </a>
-            )}
-            {project.appStore && (
-              <a
-                href={project.appStore}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-link"
-              >
-                App Store <ArrowUpRight size={14} />
-              </a>
-            )}
+            <ProjectLinks project={project} variant="inline" />
           </div>
         </div>
       </article>

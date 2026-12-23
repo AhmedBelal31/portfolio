@@ -1,82 +1,134 @@
-# Ahmed Belal — Flutter Developer Portfolio
+<div align="center">
 
-A premium, interactive, and responsive portfolio built to showcase high-quality mobile applications and mobile engineering expertise. Designed with a clean, dark-mode cinematic environment, smooth scroll-triggered animations, and a categorized developer roadmap.
+# Ahmed Belal — Engineering Portfolio
 
-🔗 **Live Demo:** [ahmedbelal31.github.io/portfolio](https://ahmedbelal31.github.io/portfolio/)
+**Flutter Mobile Developer & Backend Developer (.NET / ASP.NET Core)**
 
----
+An editorial, bilingual (`EN` / `AR` RTL) portfolio showcasing production iOS & Android applications, full-scale ERP systems, and concurrent ASP.NET Core REST APIs — featuring dual-theme support, flagship case-study spotlights, and an interactive screenshot gallery lightbox.
 
-## ✨ Features
+<p>
+  <a href="https://ahmedbelal31.github.io/portfolio/">
+    <img src="https://img.shields.io/badge/Live%20Demo-ahmedbelal31.github.io-E86A33?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Live Demo" />
+  </a>
+  <img src="https://img.shields.io/badge/React-TypeScript-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React and TypeScript" />
+  <img src="https://img.shields.io/badge/Vite-Build-646CFF?style=for-the-badge&logo=vite&logoColor=white" alt="Vite" />
+  <img src="https://img.shields.io/badge/Framer%20Motion-Animations-0055FF?style=for-the-badge&logo=framer&logoColor=white" alt="Framer Motion" />
+  <img src="https://img.shields.io/badge/Theme-Dark%20%26%20Light-141311?style=for-the-badge" alt="Dark and Light Theme" />
+  <img src="https://img.shields.io/badge/L10n-EN%20%7C%20AR%20RTL-1E4D3B?style=for-the-badge" alt="English and Arabic RTL" />
+  <img src="https://img.shields.io/badge/CI%2FCD-GitHub%20Pages-22C55E?style=for-the-badge&logo=githubactions&logoColor=white" alt="GitHub Pages CI/CD" />
+</p>
 
-- **Cinematic Hero Environment** — Ambient floating particles, glowing orbits, and subtle parallax movements responding to cursor positioning.
-- **Interactive Custom Cursor** — Dynamic context-aware state indicators (e.g., "VIEW", "ABOUT ME", "EXPLORE") transitioning on hover states.
-- **Scroll-Triggered Timeline** — Seamless, staggered viewport-aware animations charting work experience and career progression.
-- **Categorized Technical Toolkit** — Structured skill boards indexing languages, framework skills, state management, testing, and AI tools.
-- **Fully Responsive** — Fluid layouts optimized across widescreen desktops, tablets, and mobile screens.
-- **Automated Deployments** — Configured GitHub Actions pipeline for instant, zero-config builds to GitHub Pages on every push.
-
----
-
-## 🛠️ Built With
-
-- **Core:** [React 18](https://react.dev/) + [TypeScript](https://www.typescriptlang.org/)
-- **Build Tool:** [Vite](https://vite.dev/)
-- **Animations:** [Framer Motion](https://www.framer.com/motion/)
-- **Styling:** Vanilla CSS (Cinematic Dark Navy palette)
-- **Icons:** [Lucide React](https://lucide.dev/)
+</div>
 
 ---
 
-## 🚀 Local Development Setup
+## Featured Flagship Systems
 
-Follow these steps to run the portfolio on your local machine:
+| Flagship Project | Category | Engineering Highlights | Links |
+| :--- | :--- | :--- | :--- |
+| **MyCIC** — Canadian International College | Mobile (`Flutter`) | 100K+ academic community, 50K+ Play downloads, stabilized from daily bugs to zero issues, 3 roles (Student · Instructor · Applicant) | [Play Store](https://play.google.com/store/apps/details?id=com.cic.mycic&hl=en&pli=1) · [App Store](https://apps.apple.com/eg/app/my-cic/id6471539081) |
+| **KINGS GYM** — Gym ERP & Trainer WFM | Full-Stack (`Flutter` + `Firebase` + `Supabase`) | 39 feature modules, 94+ screens, dual Owner/Trainer workspaces, 52 RBAC permissions (351-line Firestore Rules), automated payroll & QR cards, 41 unit tests | [GitHub Showcase](https://github.com/AhmedBelal31/KINGS-GYM) |
+| **QueueFlow** — Queue & Appointment API | Backend (`.NET 11` / `ASP.NET Core`) | 10 vertical-slice modules, EF Core `RowVersion` optimistic concurrency, `BackgroundService` worker, JWT + `actorId`, RFC 9110 `ProblemDetails`, Scalar OpenAPI | [GitHub](https://github.com/AhmedBelal31/Queue-Flow) · [Live App](https://queue-flow-eg.vercel.app) · [API Docs](https://queueflow-api.runasp.net/scalar/v1) |
+| **Fitrix** — Fitness & Coaching Platform | Full-Stack (`Flutter` + `ASP.NET Core` + `SignalR`) | Dual Member/Trainer modes, custom workouts, body-composition analytics charts, live SignalR chat, Hive offline-first persistence | [Play Store](https://play.google.com/store/apps/details?id=com.fitrix.gym) |
 
-1. **Clone the Repository:**
-   ```bash
-   git clone git@github-personal:AhmedBelal31/portfolio.git
-   cd portfolio
-   ```
-
-2. **Install Dependencies:**
-   ```bash
-   npm install
-   ```
-
-3. **Run Development Server:**
-   ```bash
-   npm run dev
-   ```
-   Open `http://localhost:5173` in your browser to view the application.
-
-4. **Build Production Bundle:**
-   ```bash
-   npm run build
-   ```
+Additional shipped apps featured in the portfolio grid include **Cadeau**, **EDIN University**, **We Achieve**, **CIC Bus**, and **YallaBuy**.
 
 ---
 
-## 📋 Customizing Your Data
+## Architecture & Editorial UX Highlights
 
-All portfolio text, experiences, contact options, and project showcases are decoupled from the UI logic and managed inside a single file:
-
-📂 [src/data/portfolio.ts](file:///Volumes/Ex-SSD/Imprtant%20CS/CS/ahmed-portfolio/src/data/portfolio.ts)
-
-To customize the content:
-- Modify `personal` and `social` attributes to update personal info.
-- Edit `skills` or `skillCategories` to manage tech stack lists.
-- Update `projects` array to add, delete, or configure application screenshots, store links, and details.
+- **Alternating Flagship Case Studies**: Data-driven `flagship` spotlight cards (`ProjectsSection` + `ProjectCard`) alternate media placement across desktop viewports and stack cleanly on tablet/mobile.
+- **Category Filtering**: Instant filtering across `All Projects`, `Mobile (Flutter)`, `Backend (.NET)`, and `Full-Stack` powered by `framer-motion` layout transitions.
+- **Case-Study Modal & Interactive Lightbox**: `ProjectModal` pairs engineering impact stories, metrics, and stack tags with `ProjectGallery` — a horizontal screenshot strip and accessible fullscreen lightbox (`Escape`, `ArrowLeft`/`ArrowRight`, Prev/Next controls).
+- **Unified Project Action Links**: `ProjectLinks` consistently surfaces `Live App`, `API Docs`, `GitHub`, `Play Store`, and `App Store` links across cards and modals.
+- **Dual Theme & Bilingual RTL**: `PreferencesContext` persists Dark/Light theme and `EN` / `AR` (`dir="rtl"`) language preferences in `localStorage`.
+- **Editorial Motion & Restraint**: Warm neutral tokens (`tokens.css`), `TiltCard`, `SpotlightCursor`, `ScrollProgress`, and `KineticMarquee` with `prefers-reduced-motion` awareness.
+- **Clean Separation of Concerns**: Strictly organized into `types/`, `data/`, `context/`, `components/`, `sections/`, `utils/`, and `styles/` — zero hardcoded project copy in JSX.
 
 ---
 
-## 📦 Automated Deployment (GitHub Pages)
+## Project Structure
 
-A GitHub Actions workflow is pre-configured to deploy changes automatically.
+```text
+portfolio/
+├── .github/workflows/
+│   └── deploy.yml             # Automated build & deploy to GitHub Pages
+├── public/
+│   ├── Ahmed_Belal_(Flutter_Developer).pdf
+│   └── images/projects/       # Project icons, showcase banners & screenshot galleries
+│       ├── fitrix/            # Fitrix app screenshots
+│       ├── home_banners/      # Flagship banners (cic, kings_gym, queueflow.svg, fitrix)
+│       ├── icons/             # App & API icons
+│       └── kings_gym/         # KINGS GYM ERP screenshots
+├── src/
+│   ├── components/            # Navbar, ProjectCard, ProjectModal, ProjectGallery, ProjectLinks, TiltCard...
+│   ├── context/               # PreferencesContext (theme + EN/AR RTL state)
+│   ├── data/                  # portfolio.ts & i18n.ts (single source of content)
+│   ├── sections/              # Hero, Experience, Projects, Skills, About, Contact
+│   ├── styles/                # tokens.css & global.css
+│   ├── types/                 # TypeScript interfaces (ProjectItem, ProjectScreenshot...)
+│   ├── utils/                 # Asset URL helper for GitHub Pages base paths
+│   ├── App.tsx                # Root page composition
+│   └── main.tsx               # React entrypoint
+└── package.json
+```
 
-### Deploying Updates:
-1. Commit and push your changes to the `main` branch:
-   ```bash
-   git add .
-   git commit -m "update: refresh projects data"
-   git push origin main
-   ```
-2. The GitHub Action in `.github/workflows/deploy.yml` will automatically build the assets and push the release artifact directly to your GitHub Pages site.
+---
+
+## Tech Stack
+
+| Layer | Technology |
+| :--- | :--- |
+| **UI & Language** | React + TypeScript |
+| **Bundler & Dev Server** | Vite |
+| **Motion & Interactions** | Framer Motion |
+| **Icons** | Lucide React |
+| **Styling** | Vanilla CSS with custom design tokens (`src/styles/tokens.css`) |
+| **Deployment** | GitHub Actions → GitHub Pages (`.github/workflows/deploy.yml`) |
+
+---
+
+## Local Development
+
+```bash
+# 1. Clone repository
+git clone https://github.com/AhmedBelal31/portfolio.git
+cd portfolio
+
+# 2. Install dependencies
+npm install
+
+# 3. Start development server
+npm run dev
+
+# 4. Type-check and build production bundle
+npm run build
+
+# 5. Preview production build locally
+npm run preview
+```
+
+### Customizing Content
+
+All copy, career history, skills, links, and project case studies live inside [`src/data/portfolio.ts`](src/data/portfolio.ts) and [`src/data/i18n.ts`](src/data/i18n.ts). Add project banners/screenshots under `public/images/projects/` and reference them with relative paths — `assetUrl()` resolves them automatically for GitHub Pages.
+
+---
+
+## Automated Deployment
+
+Every push to `main` triggers [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml), which installs dependencies, runs `npm run build`, uploads `./dist`, and deploys directly to GitHub Pages.
+
+---
+
+<div align="center">
+
+**Built by [Ahmed Belal](https://github.com/AhmedBelal31)**
+
+<p>
+  <a href="https://ahmedbelal31.github.io/portfolio/">Live Portfolio</a> •
+  <a href="https://github.com/AhmedBelal31">GitHub</a> •
+  <a href="https://www.linkedin.com/in/ahmedbelal31">LinkedIn</a> •
+  <a href="mailto:ahmedbelal1.exe@gmail.com">Email</a>
+</p>
+
+</div>

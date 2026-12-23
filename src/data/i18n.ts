@@ -11,7 +11,7 @@ export const UI_COPY = {
     workLabel: 'Selected Work',
     workTitle: 'Shipped systems & apps',
     workSubtitle:
-      'Ordered by real-world impact—starting with 100K+ community flagship apps down to concurrent .NET APIs & ERP systems.',
+      'Flagship systems leading with 100K+ community mobile apps, a dual-role Gym ERP, a concurrent .NET 11 REST API, and a full-stack fitness platform.',
     filters: {
       all: 'All Projects',
       mobile: 'Mobile (Flutter)',
@@ -72,7 +72,7 @@ export const UI_COPY = {
     workLabel: 'أبرز الأعمال',
     workTitle: 'تطبيقات ومشاريع على المتاجر',
     workSubtitle:
-      'مرتبة حسب التأثير الفعلي—بدايةً من تطبيقات تخطت +100 ألف تحميل على المتاجر وصولاً لمشاريع باك إند .NET والـ ERP.',
+      'أبرز الأنظمة: تطبيقات تخطت +100 ألف مستخدم، نظام ERP متكامل لإدارة الجيم، باك إند .NET 11 متزامن، ومنصة لياقة بدنية متكاملة.',
     filters: {
       all: 'كل المشاريع',
       mobile: 'موبايل (Flutter)',

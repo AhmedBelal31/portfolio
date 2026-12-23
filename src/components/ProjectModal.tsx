@@ -1,8 +1,9 @@
 import { useEffect } from 'react';
-import { ArrowUpRight, Code2, X } from 'lucide-react';
+import { X } from 'lucide-react';
 import type { ProjectItem } from '../types/portfolio';
 import { assetUrl } from '../utils/assets';
 import { ProjectGallery } from './ProjectGallery';
+import { ProjectLinks } from './ProjectLinks';
 
 interface ProjectModalProps {
   project: ProjectItem | null;
@@ -107,36 +108,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
         </div>
 
         <div className="hero-cta">
-          {project.github && (
-            <a
-              href={project.github}
-              target="_blank"
-              rel="noreferrer"
-              className="btn btn-primary btn-sm"
-            >
-              <Code2 size={15} /> View Repository
-            </a>
-          )}
-          {project.playStore && (
-            <a
-              href={project.playStore}
-              target="_blank"
-              rel="noreferrer"
-              className="btn btn-secondary btn-sm"
-            >
-              Google Play <ArrowUpRight size={15} />
-            </a>
-          )}
-          {project.appStore && (
-            <a
-              href={project.appStore}
-              target="_blank"
-              rel="noreferrer"
-              className="btn btn-secondary btn-sm"
-            >
-              App Store <ArrowUpRight size={15} />
-            </a>
-          )}
+          <ProjectLinks project={project} variant="button" />
         </div>
       </div>
     </div>

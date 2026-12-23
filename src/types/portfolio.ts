@@ -12,6 +12,7 @@ export interface ProjectItem {
   category: ProjectCategory;
   year: string;
   featured?: boolean;
+  flagship?: boolean;
   description: string;
   story?: string;
   role: string;
@@ -25,6 +26,7 @@ export interface ProjectItem {
   playStore?: string;
   appStore?: string;
   liveUrl?: string;
+  apiDocsUrl?: string;
   image?: string;
   banner?: string;
   screenshots?: readonly ProjectScreenshot[];

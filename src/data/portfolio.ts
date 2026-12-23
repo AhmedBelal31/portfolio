@@ -164,6 +164,7 @@ export const portfolio = {
       category: 'mobile',
       year: '2025',
       featured: true,
+      flagship: true,
       description:
         'Large-scale university platform serving a 100K+ academic community across two campuses (50K+ Google Play downloads). Stabilized from daily production bugs to months of zero reported issues.',
       story:
@@ -197,35 +198,184 @@ export const portfolio = {
       banner: 'images/projects/home_banners/cic.png',
     },
     {
+      id: 'kingsgym',
+      name: 'KINGS GYM — Gym ERP & Trainer WFM',
+      type: 'Flagship · Dual-Role Gym ERP & WFM',
+      category: 'fullstack',
+      year: '2024 — 2026',
+      featured: true,
+      flagship: true,
+      description:
+        'Full-scale production Gym ERP & Trainer Workforce Management platform powering both Gym Owners and Trainers—combining QR attendance, POS/inventory, financial analytics, automated payroll, and a redesigned dark-gold UI.',
+      story:
+        'Evolved from an MVP tracker into a 39-module, 94-screen production ERP with 3-layer RBAC (52 permissions + 351-line Firestore Rules), materialized daily aggregates for Firestore cost optimization, Supabase Storage migration, and 41 pure-domain unit tests.',
+      role: 'Lead Flutter Developer',
+      metrics: [
+        { value: '39 Modules', label: '94+ Screens ERP' },
+        { value: '2 Roles', label: '52 RBAC Permissions' },
+        { value: '41 Tests', label: 'Pure-Domain Suites' },
+      ],
+      tech: [
+        'Flutter',
+        'BLoC / Cubit',
+        'Firebase',
+        'Firestore Rules',
+        'Supabase Storage',
+        'FCM HTTP v1',
+        'QR & PDF',
+      ],
+      features: [
+        'Dual-role Owner & Trainer workspaces with Stealth Trainer Mode and real-time account suspension',
+        'Automated payroll, custom due-day commission cycles, bonuses/advances/penalties, shifts & Arabic PDF payslips',
+        'Digital QR membership cards (6 templates), offscreen PNG/PDF delivery, camera check-in & attendance analytics',
+        'Single-source-of-truth financial analytics, 3-layer RBAC (351-line Firestore Rules) & 41 passing domain unit tests',
+      ],
+      accentColor: '#E5A93C',
+      iconBg: '#141311',
+      iconText: 'KG',
+      github: 'https://github.com/AhmedBelal31/KINGS-GYM',
+      image: 'images/projects/icons/kings.png',
+      banner: 'images/projects/home_banners/kings_gym.png',
+      screenshots: [
+        {
+          src: 'images/projects/kings_gym/01_owner_dashboard.png',
+          caption: 'Owner Executive Dashboard',
+        },
+        {
+          src: 'images/projects/kings_gym/02_quick_actions_radar.png',
+          caption: 'Quick Actions & Expiry Radar',
+        },
+        {
+          src: 'images/projects/kings_gym/03_inventory_revenue_trend.png',
+          caption: 'Inventory & Revenue Trend',
+        },
+        {
+          src: 'images/projects/kings_gym/04_finance_analytics.png',
+          caption: 'Financial Analytics & PDF Export',
+        },
+        {
+          src: 'images/projects/kings_gym/05_trainers_wfm.png',
+          caption: 'Trainers WFM Hub',
+        },
+        {
+          src: 'images/projects/kings_gym/06_payroll_center.png',
+          caption: 'Automated Payroll Center',
+        },
+        {
+          src: 'images/projects/kings_gym/07_qr_card_designer.png',
+          caption: 'Digital QR Card Designer',
+        },
+        {
+          src: 'images/projects/kings_gym/08_settings_stealth_mode.png',
+          caption: 'Settings & Stealth Mode',
+        },
+        {
+          src: 'images/projects/kings_gym/09_app_settings.png',
+          caption: 'System Control Center',
+        },
+      ],
+    },
+    {
       id: 'queueflow',
       name: 'QueueFlow — Queue & Appointment API',
-      type: 'Backend · ASP.NET Core & SignalR',
+      type: 'Flagship · .NET 11 Backend API',
       category: 'backend',
       year: '2026',
       featured: true,
+      flagship: true,
       description:
-        'Production-grade ASP.NET Core REST API for clinics, salons, and service centers managing staff, services, working hours, holidays, daily queues, tickets, and appointments.',
+        'Production-oriented ASP.NET Core (.NET 11) REST API for clinics, salons, and service centers managing providers, staff, working hours, holidays, daily queues, and real-time tickets—deployed live with a Vercel web client and interactive Scalar OpenAPI docs.',
       story:
-        'Engineered to prevent duplicate tickets under concurrent requests using EF Core optimistic concurrency (RowVersion with retry) and unique indexes, plus a background worker for no-show timeouts and real-time SignalR queue updates.',
+        'Architected with a 10-module Vertical-Slice structure, EF Core optimistic concurrency (RowVersion with retry + composite unique SQL indexes) to prevent duplicate tickets under race conditions, a BackgroundService for automatic queue closure & dynamic NoShow timeouts, and RFC 9110 ProblemDetails with Correlation IDs.',
       role: 'Backend Developer (.NET)',
       metrics: [
-        { value: 'ASP.NET Core', label: 'Versioned API v1' },
-        { value: 'SignalR', label: 'Live Queues' },
+        { value: '.NET 11', label: 'Versioned API v1' },
         { value: 'RowVersion', label: 'Concurrency Safe' },
+        { value: 'Live App', label: 'Vercel + Scalar Docs' },
       ],
-      tech: ['ASP.NET Core', 'EF Core', 'SQL Server', 'JWT', 'SignalR', 'FluentValidation', 'OpenAPI'],
+      tech: [
+        '.NET 11',
+        'ASP.NET Core',
+        'EF Core',
+        'SQL Server',
+        'JWT Bearer',
+        'FluentValidation',
+        'BackgroundService',
+        'Scalar OpenAPI',
+        'Serilog',
+      ],
       features: [
-        'JWT auth with role & resource-ownership authorization (Customer, Provider, Employee)',
-        'Prevented duplicate tickets under concurrency via RowVersion retry & unique SQL indexes',
-        'Background worker automatically expires unserved tickets and enforces no-show timeouts',
-        'Real-time queue updates with SignalR, appointment booking, and provider statistics dashboard',
+        '10 vertical-slice feature modules with JWT Bearer auth and actorId resource-ownership checks (Customer, Provider, Employee)',
+        'Optimistic concurrency control (RowVersion retry + composite unique SQL indexes) eliminating duplicate ticket numbers under load',
+        'BackgroundService worker automatically closing past queues, expiring waiting tickets, and enforcing per-provider NoShow timeouts',
+        'API versioning (/api/v1), unified ApiResponse<T> & RFC 9110 ProblemDetails, FluentValidation pipeline, Serilog + Correlation IDs, and Scalar OpenAPI',
       ],
       accentColor: '#E86A33',
       iconBg: '#18181C',
       iconText: 'QF',
-      github: 'https://github.com/AhmedBelal31',
+      github: 'https://github.com/AhmedBelal31/Queue-Flow',
+      liveUrl: 'https://queue-flow-eg.vercel.app',
+      apiDocsUrl: 'https://queueflow-api.runasp.net/scalar/v1',
       image: 'images/projects/icons/queueflow.svg',
       banner: 'images/projects/home_banners/queueflow.svg',
+    },
+    {
+      id: 'fitrix',
+      name: 'Fitrix — Fitness & Coaching Platform',
+      type: 'Flagship · Flutter + ASP.NET Core',
+      category: 'fullstack',
+      year: '2025',
+      featured: true,
+      flagship: true,
+      description:
+        'Full-stack fitness & coaching platform uniting Members and Personal Trainers with dual-mode workflows, custom workout builders, body-composition analytics, real-time SignalR trainer chat, and offline-first Hive persistence.',
+      story:
+        'Engineered a seamless Member/Trainer mode switcher backed by ASP.NET Core & SignalR—enabling trainers to manage clients and workout plans while members log sets, reps, and weight/muscle/body-fat charts offline with Hive.',
+      role: 'Flutter & .NET Integration',
+      metrics: [
+        { value: 'Dual Mode', label: 'Member & Trainer' },
+        { value: 'ASP.NET + SignalR', label: 'Live Chat & API' },
+        { value: 'Offline-First', label: 'Hive Local Sync' },
+      ],
+      tech: ['Flutter', 'ASP.NET Core', 'SignalR', 'Cubit', 'MVVM', 'Hive', 'FCM'],
+      features: [
+        'Dual Member & Trainer Mode workspaces with client onboarding, pending requests, and custom workout assignment',
+        'Interactive progress analytics tracking Weight, Body Fat, and Muscle Mass goals across Line, Bar, and Area charts',
+        'Illustrated exercise library with difficulty, equipment, technique guides, and session history tracking',
+        'Real-time trainer-member SignalR messaging, Hive offline-first persistence, bilingual support, and Google Play release',
+      ],
+      accentColor: '#22C55E',
+      iconBg: '#14261E',
+      iconText: 'FTX',
+      playStore: 'https://play.google.com/store/apps/details?id=com.fitrix.gym',
+      image: 'images/projects/icons/fitrix.png',
+      banner: 'images/projects/home_banners/fitrix.png',
+      screenshots: [
+        {
+          src: 'images/projects/fitrix/01_member_home.png',
+          caption: 'Member Training Home & Muscle Sections',
+        },
+        {
+          src: 'images/projects/fitrix/02_trainer_mode.png',
+          caption: 'Trainer Mode Cockpit',
+        },
+        {
+          src: 'images/projects/fitrix/03_workouts_history.png',
+          caption: 'My Workouts & Session History',
+        },
+        {
+          src: 'images/projects/fitrix/04_exercise_guide.png',
+          caption: 'Exercise Guide & Technique Steps',
+        },
+        {
+          src: 'images/projects/fitrix/05_progress_goals.png',
+          caption: 'Progress & Body Composition Goals',
+        },
+        {
+          src: 'images/projects/fitrix/06_weight_analytics.png',
+          caption: 'Measurement History Charts',
+        },
+      ],
     },
     {
       id: 'cadeau',
@@ -256,34 +406,6 @@ export const portfolio = {
       appStore: 'https://apps.apple.com/eg/app/cadeau/id1461914644',
       image: 'images/projects/icons/cadeau.png',
       banner: 'images/projects/home_banners/cadeau.png',
-    },
-    {
-      id: 'fitrix',
-      name: 'Fitrix — Fitness Tracking Platform',
-      type: 'Full-Stack · Flutter + ASP.NET Core',
-      category: 'fullstack',
-      year: '2025',
-      featured: true,
-      description:
-        'Fitness platform for members and trainers powered by Flutter, ASP.NET Core, SignalR, Cubit, and MVVM—supporting real-time trainer chat and workout tracking.',
-      story:
-        'Trainers add members, assign custom workouts, chat in real time via SignalR, and monitor weight & muscle progress—while members track sets, reps, and history seamlessly offline with Hive.',
-      role: 'Flutter & .NET Integration',
-      metrics: [
-        { value: 'ASP.NET + SignalR', label: 'Live Chat & API' },
-        { value: 'Offline-First', label: 'Hive Sync' },
-      ],
-      tech: ['Flutter', 'ASP.NET Core', 'SignalR', 'Cubit', 'MVVM', 'Hive', 'FCM'],
-      features: [
-        'Real-time trainer-to-member chat and progress monitoring via SignalR',
-        'Custom workout tracking for sets, repetitions, workout history, and muscle metrics',
-        'Social login, FCM reminders, and Hive offline-first local storage',
-      ],
-      accentColor: '#22C55E',
-      iconBg: '#14261E',
-      iconText: 'FTX',
-      playStore: 'https://play.google.com/store/apps/details?id=com.fitrix.gym',
-      image: 'images/projects/icons/fitrix.png',
     },
     {
       id: 'edin',
@@ -369,83 +491,6 @@ export const portfolio = {
       playStore: 'https://play.google.com/store/apps/details?id=com.zcic.cicbus&hl=en',
       appStore: 'https://apps.apple.com/eg/app/cic-bus/id6753695318',
       image: 'images/projects/icons/bus.png',
-    },
-    {
-      id: 'kingsgym',
-      name: 'KINGS GYM — Gym ERP & Trainer WFM',
-      type: 'Production ERP · Dual-Role System',
-      category: 'fullstack',
-      year: '2024 — 2026',
-      featured: true,
-      description:
-        'Full-scale production Gym ERP & Trainer Workforce Management platform powering both Gym Owners and Trainers—combining QR attendance, POS/inventory, financial analytics, automated payroll, and a redesigned dark-gold UI.',
-      story:
-        'Evolved from an MVP tracker into a 39-module, 94-screen production ERP with 3-layer RBAC (52 permissions + 351-line Firestore Rules), materialized daily aggregates for Firestore cost optimization, Supabase Storage migration, and 41 pure-domain unit tests.',
-      role: 'Lead Flutter Developer',
-      metrics: [
-        { value: '39 Modules', label: '94+ Screens ERP' },
-        { value: '2 Roles', label: '52 RBAC Permissions' },
-        { value: '41 Tests', label: 'Pure-Domain Suites' },
-      ],
-      tech: [
-        'Flutter',
-        'BLoC / Cubit',
-        'Firebase',
-        'Firestore Rules',
-        'Supabase Storage',
-        'FCM HTTP v1',
-        'QR & PDF',
-      ],
-      features: [
-        'Dual-role Owner & Trainer workspaces with Stealth Trainer Mode and real-time account suspension',
-        'Automated payroll, custom due-day commission cycles, bonuses/advances/penalties, shifts & Arabic PDF payslips',
-        'Digital QR membership cards (6 templates), offscreen PNG/PDF delivery, camera check-in & attendance analytics',
-        'Single-source-of-truth financial analytics, 3-layer RBAC (351-line Firestore Rules) & 41 passing domain unit tests',
-      ],
-      accentColor: '#E5A93C',
-      iconBg: '#141311',
-      iconText: 'KG',
-      github: 'https://github.com/AhmedBelal31/KINGS-GYM',
-      image: 'images/projects/icons/kings.png',
-      banner: 'images/projects/home_banners/kings_gym.png',
-      screenshots: [
-        {
-          src: 'images/projects/kings_gym/01_owner_dashboard.png',
-          caption: 'Owner Executive Dashboard',
-        },
-        {
-          src: 'images/projects/kings_gym/02_quick_actions_radar.png',
-          caption: 'Quick Actions & Expiry Radar',
-        },
-        {
-          src: 'images/projects/kings_gym/03_inventory_revenue_trend.png',
-          caption: 'Inventory & Revenue Trend',
-        },
-        {
-          src: 'images/projects/kings_gym/04_finance_analytics.png',
-          caption: 'Financial Analytics & PDF Export',
-        },
-        {
-          src: 'images/projects/kings_gym/05_trainers_wfm.png',
-          caption: 'Trainers WFM Hub',
-        },
-        {
-          src: 'images/projects/kings_gym/06_payroll_center.png',
-          caption: 'Automated Payroll Center',
-        },
-        {
-          src: 'images/projects/kings_gym/07_qr_card_designer.png',
-          caption: 'Digital QR Card Designer',
-        },
-        {
-          src: 'images/projects/kings_gym/08_settings_stealth_mode.png',
-          caption: 'Settings & Stealth Mode',
-        },
-        {
-          src: 'images/projects/kings_gym/09_app_settings.png',
-          caption: 'System Control Center',
-        },
-      ],
     },
     {
       id: 'yallabuy',

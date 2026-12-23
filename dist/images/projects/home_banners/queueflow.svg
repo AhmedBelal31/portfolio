@@ -1,34 +1,124 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 320" fill="none">
-  <rect width="800" height="320" fill="#0F0F13"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none">
   <defs>
-    <radialGradient id="qfGlow" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(180 60) rotate(35) scale(480 260)">
-      <stop stop-color="#E86A33" stop-opacity="0.28"/>
-      <stop offset="1" stop-color="#0F0F13" stop-opacity="0"/>
+    <radialGradient id="qfTerracotta" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(290 140) rotate(28) scale(760 440)">
+      <stop stop-color="#E86A33" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#121110" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="qfEmerald" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(1320 760) rotate(180) scale(640 360)">
+      <stop stop-color="#22C55E" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#121110" stop-opacity="0"/>
     </radialGradient>
   </defs>
-  <rect width="800" height="320" fill="url(#qfGlow)"/>
-  <g opacity="0.08" stroke="#F4EFE6">
-    <path d="M0 80H800M0 160H800M0 240H800M160 0V320M320 0V320M480 0V320M640 0V320"/>
+
+  <rect width="1600" height="900" fill="#121110"/>
+  <rect width="1600" height="900" fill="url(#qfTerracotta)"/>
+  <rect width="1600" height="900" fill="url(#qfEmerald)"/>
+
+  <g opacity="0.045" stroke="#F4EFE6" stroke-width="1">
+    <path d="M0 150H1600M0 300H1600M0 450H1600M0 600H1600M0 750H1600"/>
+    <path d="M200 0V900M400 0V900M600 0V900M800 0V900M1000 0V900M1200 0V900M1400 0V900"/>
   </g>
-  <rect x="44" y="38" width="712" height="244" rx="16" fill="#16161B" stroke="#F4EFE6" stroke-opacity="0.12"/>
-  <circle cx="72" cy="64" r="5" fill="#E86A33"/>
-  <circle cx="90" cy="64" r="5" fill="#E5A93C"/>
-  <circle cx="108" cy="64" r="5" fill="#22C55E"/>
-  <text x="132" y="69" fill="#9B9488" font-family="monospace" font-size="13">QueueFlow.API · ASP.NET Core 8 · SignalR Hub</text>
-  <line x1="44" y1="86" x2="756" y2="86" stroke="#F4EFE6" stroke-opacity="0.08"/>
-  <rect x="72" y="108" width="190" height="62" rx="10" fill="#1E1E24" stroke="#E86A33" stroke-opacity="0.45"/>
-  <text x="90" y="133" fill="#FF854F" font-family="monospace" font-size="12" font-weight="700">POST /api/v1/tickets</text>
-  <text x="90" y="154" fill="#B6AFA3" font-family="monospace" font-size="11">RowVersion · Retry OK</text>
-  <path d="M268 139H318" stroke="#E86A33" stroke-width="2" stroke-dasharray="4 4"/>
-  <rect x="324" y="108" width="190" height="62" rx="10" fill="#1E1E24" stroke="#E5A93C" stroke-opacity="0.45"/>
-  <text x="342" y="133" fill="#E5A93C" font-family="monospace" font-size="12" font-weight="700">SignalR QueueHub</text>
-  <text x="342" y="154" fill="#B6AFA3" font-family="monospace" font-size="11">Broadcast · Live #A-042</text>
-  <path d="M520 139H570" stroke="#22C55E" stroke-width="2" stroke-dasharray="4 4"/>
-  <rect x="576" y="108" width="152" height="62" rx="10" fill="#1E1E24" stroke="#22C55E" stroke-opacity="0.45"/>
-  <text x="594" y="133" fill="#22C55E" font-family="monospace" font-size="12" font-weight="700">SQL Server</text>
-  <text x="594" y="154" fill="#B6AFA3" font-family="monospace" font-size="11">Unique Index · EF</text>
-  <rect x="72" y="196" width="656" height="56" rx="10" fill="#121216" stroke="#F4EFE6" stroke-opacity="0.08"/>
-  <text x="92" y="220" fill="#22C55E" font-family="monospace" font-size="12">● 201 CREATED</text>
-  <text x="220" y="220" fill="#F4EFE6" font-family="monospace" font-size="12">Worker: No-Show Timeout Active · JWT Roles: Customer | Provider | Employee</text>
-  <text x="92" y="239" fill="#787268" font-family="monospace" font-size="11">OpenAPI v1 · FluentValidation · Optimistic Concurrency Guard</text>
+
+  <rect x="64" y="64" width="1472" height="772" rx="28" fill="#181716" stroke="#F4EFE6" stroke-opacity="0.12" stroke-width="2"/>
+
+  <!-- Chrome Header Bar -->
+  <circle cx="114" cy="116" r="8" fill="#E86A33"/>
+  <circle cx="142" cy="116" r="8" fill="#E5A93C"/>
+  <circle cx="170" cy="116" r="8" fill="#22C55E"/>
+  <text x="208" y="122" fill="#B6AFA3" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20">QueueFlow.API  ·  .NET 11  ·  ASP.NET Core  ·  EF Core &amp; SQL Server  ·  Scalar OpenAPI v1</text>
+
+  <rect x="1152" y="96" width="338" height="40" rx="20" fill="#22C55E" fill-opacity="0.12" stroke="#22C55E" stroke-opacity="0.45"/>
+  <circle cx="1180" cy="116" r="6" fill="#22C55E"/>
+  <text x="1198" y="122" fill="#6EE7B7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" font-weight="700">LIVE ON VERCEL &amp; RUNASP</text>
+
+  <line x1="64" y1="166" x2="1536" y2="166" stroke="#F4EFE6" stroke-opacity="0.09" stroke-width="1.5"/>
+
+  <!-- Section Title -->
+  <text x="110" y="218" fill="#9B9488" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="17" letter-spacing="2">REQUEST PIPELINE &amp; CONCURRENCY ARCHITECTURE</text>
+
+  <!-- Card 01 -->
+  <rect x="110" y="248" width="310" height="206" rx="18" fill="#1E1C1A" stroke="#E86A33" stroke-opacity="0.45" stroke-width="1.5"/>
+  <rect x="136" y="274" width="60" height="28" rx="6" fill="#E86A33" fill-opacity="0.16"/>
+  <text x="149" y="294" fill="#FF9260" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700">01</text>
+  <text x="136" y="336" fill="#F4EFE6" font-family="system-ui, -apple-system, sans-serif" font-size="25" font-weight="700">Auth &amp; Tracing</text>
+  <text x="136" y="372" fill="#C9C2B6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16">JWT Bearer + actorId</text>
+  <text x="136" y="400" fill="#9B9488" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15">Customer | Provider | Staff</text>
+  <text x="136" y="428" fill="#9B9488" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15">CorrelationId + Serilog</text>
+
+  <!-- Connector 1 -> 2 -->
+  <path d="M420 351H464" stroke="#E86A33" stroke-width="2.5" stroke-dasharray="6 6"/>
+  <polygon points="464,351 452,344 452,358" fill="#E86A33"/>
+
+  <!-- Card 02 -->
+  <rect x="466" y="248" width="310" height="206" rx="18" fill="#1E1C1A" stroke="#E5A93C" stroke-opacity="0.45" stroke-width="1.5"/>
+  <rect x="492" y="274" width="60" height="28" rx="6" fill="#E5A93C" fill-opacity="0.16"/>
+  <text x="505" y="294" fill="#F5C467" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700">02</text>
+  <text x="492" y="336" fill="#F4EFE6" font-family="system-ui, -apple-system, sans-serif" font-size="25" font-weight="700">Versioned API v1</text>
+  <text x="492" y="372" fill="#C9C2B6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16">/api/v1/tickets &amp; queues</text>
+  <text x="492" y="400" fill="#9B9488" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15">FluentValidation Filter</text>
+  <text x="492" y="428" fill="#9B9488" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15">ApiResponse&lt;T&gt; + RFC 9110</text>
+
+  <!-- Connector 2 -> 3 -->
+  <path d="M776 351H820" stroke="#E5A93C" stroke-width="2.5" stroke-dasharray="6 6"/>
+  <polygon points="820,351 808,344 808,358" fill="#E5A93C"/>
+
+  <!-- Card 03 -->
+  <rect x="822" y="248" width="310" height="206" rx="18" fill="#1E1C1A" stroke="#22C55E" stroke-opacity="0.45" stroke-width="1.5"/>
+  <rect x="848" y="274" width="60" height="28" rx="6" fill="#22C55E" fill-opacity="0.16"/>
+  <text x="861" y="294" fill="#6EE7B7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700">03</text>
+  <text x="848" y="336" fill="#F4EFE6" font-family="system-ui, -apple-system, sans-serif" font-size="25" font-weight="700">Concurrency Guard</text>
+  <text x="848" y="372" fill="#C9C2B6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16">EF Core RowVersion Retry</text>
+  <text x="848" y="400" fill="#9B9488" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15">Composite Unique SQL Index</text>
+  <text x="848" y="428" fill="#9B9488" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15">Zero Duplicate Tickets</text>
+
+  <!-- Connector 3 -> 4 -->
+  <path d="M1132 351H1176" stroke="#22C55E" stroke-width="2.5" stroke-dasharray="6 6"/>
+  <polygon points="1176,351 1164,344 1164,358" fill="#22C55E"/>
+
+  <!-- Card 04 -->
+  <rect x="1178" y="248" width="312" height="206" rx="18" fill="#1E1C1A" stroke="#F4EFE6" stroke-opacity="0.24" stroke-width="1.5"/>
+  <rect x="1204" y="274" width="60" height="28" rx="6" fill="#F4EFE6" fill-opacity="0.10"/>
+  <text x="1217" y="294" fill="#F4EFE6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="700">04</text>
+  <text x="1204" y="336" fill="#F4EFE6" font-family="system-ui, -apple-system, sans-serif" font-size="25" font-weight="700">Background Worker</text>
+  <text x="1204" y="372" fill="#C9C2B6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16">BackgroundService Loop</text>
+  <text x="1204" y="400" fill="#9B9488" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15">Dynamic NoShowTimeout</text>
+  <text x="1204" y="428" fill="#9B9488" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15">Auto-Close Past Queues</text>
+
+  <!-- State Machine Strip -->
+  <text x="110" y="518" fill="#9B9488" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="17" letter-spacing="2">TICKET STATE MACHINE</text>
+  <rect x="110" y="542" width="1380" height="104" rx="16" fill="#131211" stroke="#F4EFE6" stroke-opacity="0.1"/>
+
+  <rect x="142" y="571" width="152" height="46" rx="10" fill="#E5A93C" fill-opacity="0.14" stroke="#E5A93C" stroke-opacity="0.5"/>
+  <text x="218" y="600" text-anchor="middle" fill="#F5C467" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" font-weight="700">Waiting</text>
+
+  <text x="320" y="601" text-anchor="middle" fill="#9B9488" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="22">→</text>
+
+  <rect x="348" y="571" width="248" height="46" rx="10" fill="#E86A33" fill-opacity="0.14" stroke="#E86A33" stroke-opacity="0.5"/>
+  <text x="472" y="600" text-anchor="middle" fill="#FF9260" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" font-weight="700">Called (RowVersion)</text>
+
+  <text x="622" y="601" text-anchor="middle" fill="#9B9488" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="22">→</text>
+
+  <rect x="650" y="571" width="180" height="46" rx="10" fill="#F4EFE6" fill-opacity="0.08" stroke="#F4EFE6" stroke-opacity="0.35"/>
+  <text x="740" y="600" text-anchor="middle" fill="#F4EFE6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" font-weight="700">InProgress</text>
+
+  <text x="856" y="601" text-anchor="middle" fill="#9B9488" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="22">→</text>
+
+  <rect x="884" y="571" width="174" height="46" rx="10" fill="#22C55E" fill-opacity="0.14" stroke="#22C55E" stroke-opacity="0.5"/>
+  <text x="971" y="600" text-anchor="middle" fill="#6EE7B7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18" font-weight="700">Completed</text>
+
+  <line x1="1086" y1="572" x2="1086" y2="616" stroke="#F4EFE6" stroke-opacity="0.15" stroke-width="1.5"/>
+
+  <rect x="1114" y="571" width="154" height="46" rx="10" fill="#E86A33" fill-opacity="0.10" stroke="#E86A33" stroke-opacity="0.35"/>
+  <text x="1191" y="600" text-anchor="middle" fill="#FDBA9B" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18">NoShow</text>
+
+  <rect x="1292" y="571" width="166" height="46" rx="10" fill="#F4EFE6" fill-opacity="0.06" stroke="#F4EFE6" stroke-opacity="0.22"/>
+  <text x="1375" y="600" text-anchor="middle" fill="#B6AFA3" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="18">Expired</text>
+
+  <!-- Vertical Slice Modules & Endpoints Footer -->
+  <rect x="110" y="684" width="1380" height="106" rx="16" fill="#131211" stroke="#F4EFE6" stroke-opacity="0.1"/>
+  <text x="142" y="726" fill="#F4EFE6" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="17" font-weight="700">10 Vertical-Slice Modules:</text>
+  <text x="444" y="726" fill="#B6AFA3" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="17">Auth · Providers · Employees · Services · WorkingHours · Holidays · Queues · Tickets · Customers · Appointments</text>
+  <line x1="142" y1="744" x2="1458" y2="744" stroke="#F4EFE6" stroke-opacity="0.07"/>
+  <text x="142" y="772" fill="#22C55E" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="17" font-weight="700">● 200 OK</text>
+  <text x="260" y="772" fill="#9B9488" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="17">queue-flow-eg.vercel.app   ·   queueflow-api.runasp.net/scalar/v1   ·   /health</text>
 </svg>

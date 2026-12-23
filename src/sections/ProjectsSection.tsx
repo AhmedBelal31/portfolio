@@ -62,32 +62,38 @@ export function ProjectsSection() {
 
         <motion.div layout className="projects-grid">
           <AnimatePresence mode="popLayout">
-            {visibleProjects.map((project, index) => {
-              const isFlagship = index === 0 && project.id === 'mycic';
-              return (
-                <motion.div
-                  key={project.id}
-                  layout
-                  className={isFlagship ? 'project-flagship-wrap' : undefined}
-                  initial={{ opacity: 0, y: 24 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, scale: 0.96 }}
-                  viewport={{ once: true, margin: '-40px' }}
-                  transition={{
-                    duration: 0.45,
-                    delay: Math.min(index * 0.05, 0.25),
-                    ease: [0.22, 1, 0.36, 1],
-                  }}
-                >
-                  <ProjectCard
-                    project={project}
-                    index={index}
-                    isFlagship={isFlagship}
-                    onSelect={setSelectedProject}
-                  />
-                </motion.div>
-              );
-            })}
+            {(() => {
+              let flagshipCount = 0;
+              return visibleProjects.map((project, index) => {
+                const isFlagship = Boolean(project.flagship);
+                const reverseMedia = isFlagship && flagshipCount % 2 === 1;
+                if (isFlagship) flagshipCount += 1;
+                return (
+                  <motion.div
+                    key={project.id}
+                    layout
+                    className={isFlagship ? 'project-flagship-wrap' : undefined}
+                    initial={{ opacity: 0, y: 24 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, scale: 0.96 }}
+                    viewport={{ once: true, margin: '-40px' }}
+                    transition={{
+                      duration: 0.45,
+                      delay: Math.min(index * 0.05, 0.25),
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                  >
+                    <ProjectCard
+                      project={project}
+                      index={index}
+                      isFlagship={isFlagship}
+                      reverseMedia={reverseMedia}
+                      onSelect={setSelectedProject}
+                    />
+                  </motion.div>
+                );
+              });
+            })()}
           </AnimatePresence>
         </motion.div>
       </div>
