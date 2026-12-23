@@ -127,7 +127,7 @@ export const portfolio = {
       description:
         'Develop and maintain 5+ production Flutter apps across education, fitness, social, and e-commerce domains.',
       highlights: [
-        'Took ownership of MyCIC (100K+ academic community, 50K+ Play downloads), modernized the codebase, and built Instructor & Applicant workflows.',
+        'Took ownership of MyCIC (100K+ academic community, 50K+ Play downloads), modernized the codebase, and built Instructor, Applicant & Parent portal workflows.',
         'Built the EDIN University app from scratch and shipped it to both Google Play and the Apple App Store.',
         'Managed iOS & Android releases with Xcode, TestFlight, Fastlane, Codemagic, and GitHub Actions CI/CD.',
       ],
@@ -168,12 +168,12 @@ export const portfolio = {
       description:
         'Large-scale university platform serving a 100K+ academic community across two campuses (50K+ Google Play downloads). Stabilized from daily production bugs to months of zero reported issues.',
       story:
-        'Inherited an unstable legacy app with frequent daily crashes. Refactored the architecture, integrated Firebase Analytics & Crashlytics, owned end-to-end Android & iOS FCM push notifications, and expanded the platform with full Instructor and Applicant roles.',
+        'Inherited an unstable legacy app with frequent daily crashes. Refactored the architecture, integrated Firebase Analytics & Crashlytics, owned end-to-end Android & iOS FCM push notifications, and expanded the platform with Instructor, Applicant, and read-only Parent portal roles—letting parents track their child’s account and academic updates with exam access restricted.',
       role: 'Lead Flutter Developer',
       metrics: [
         { value: '100K+', label: 'Store Downloads' },
         { value: '0 Issues', label: 'Months of Stability' },
-        { value: '3 Roles', label: 'Student · Instructor · Applicant' },
+        { value: '4 Roles', label: 'Student · Instructor · Applicant · Parent' },
       ],
       tech: [
         'Flutter',
@@ -185,7 +185,7 @@ export const portfolio = {
       ],
       features: [
         'Turned around a legacy codebase from daily bug reports to months with zero production complaints',
-        'Built complete Instructor and Applicant experiences, workflows, and notifications from scratch',
+        'Built Instructor, Applicant, and read-only Parent portal roles—allowing parents to monitor student progress and account details with strict exam-access isolation',
         'Integrated Firebase Analytics & Crashlytics for real-time crash diagnostics and monitoring',
         'Configured end-to-end FCM push notifications across Android and iOS (APNs)',
       ],
